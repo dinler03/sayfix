@@ -1,0 +1,10 @@
+# Same line endings on every system.
+* text=auto eol=lf
+
+# Never change these: one different byte breaks a signed PDF.
+*.pdf binary
+*.der binary
+*.docx binary
+*.pptx binary
+*.png binary
+*.ttf binary
