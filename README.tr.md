@@ -1,0 +1,134 @@
+[English](README.md) | Türkçe
+
+# Sayfix
+
+[![Lisans: GPL-3.0-or-later](https://img.shields.io/badge/lisans-GPL--3.0--or--later-blue)](LICENSE)
+[![Derleme ve test](https://github.com/dinler03/sayfix/actions/workflows/build.yml/badge.svg)](https://github.com/dinler03/sayfix/actions/workflows/build.yml)
+
+**Bilgisayarında gizli kalan PDF araçları.** Sayfix, Windows ve Linux için bir masaüstü PDF uygulamasıdır. Tek dosyadır, tamamen çevrimdışı çalışır, Türkçe ve İngilizce arayüzü vardır.
+
+![Beş kategoride 38 aracı gösteren Sayfix ana ekranı](docs/screenshots/tr/home-light.png)
+
+## Ekran görüntüleri
+
+| | |
+|---|---|
+| ![Ana ekran, koyu tema](docs/screenshots/tr/home-dark.png)<br>Ana ekran, koyu tema | ![PDF görüntüleyici](docs/screenshots/tr/viewer.png)<br>PDF görüntüleyici |
+| ![PDF Birleştir](docs/screenshots/tr/merge.png)<br>PDF Birleştir | ![PDF Sıkıştır sonucu](docs/screenshots/tr/compress.png)<br>PDF Sıkıştır sonucu |
+| ![PDF Düzenle](docs/screenshots/tr/edit.png)<br>PDF Düzenle | ![Doldurulabilir Form](docs/screenshots/tr/make-fillable.png)<br>Alanları algılanmış doldurulabilir form |
+| ![Fatura](docs/screenshots/tr/invoice.png)<br>Fatura | ![Ayarlar](docs/screenshots/tr/settings.png)<br>Ayarlar |
+
+## Gizlilik
+
+- Hiçbir dosya veya veri bilgisayarından çıkmaz. Uygulama internete bağlanmaz ve telemetri göndermez.
+- PDF içindeki JavaScript hiç çalışmaz (PDFium, V8 olmadan derlenmiştir). Bağlantılar kendiliğinden açılmaz.
+- Parolalar diske veya günlüklere yazılmaz.
+- Çıktı geçmişi yalnızca dosyanın konumunu, boyutunu, aracı ve zamanı tutar. En fazla 50 kayıt saklanır; Ayarlar'dan kapatabilir veya silebilirsin.
+
+## Araçlar (38)
+
+| Kategori | Araçlar |
+|---|---|
+| Düzenleme (14) | PDF Görüntüle, PDF Birleştir, PDF Böl, PDF Düzenle, Doldurulabilir Form, PDF İmzala, Filigran, Sayfa Sil, Sayfa Numarası, Sayfa Sırala, Sayfa Döndür, Sayfa Ayıkla, Kırp, Üst/Alt Bilgi |
+| Dönüştürme (8) | PDF Oluştur, Görselden PDF, PDF'den Görsel, PDF'den Word, Word'den PDF, PowerPoint'ten PDF, Metin Çıkar / OCR, Görsel Çıkar |
+| İyileştirme (6) | PDF Sıkıştır, PDF Düzleştir, PDF Onar, PDF Karşılaştır, Boş Sayfa Sil, Toplu İşlem |
+| Güvenlik (7) | İmza Doğrula, Parola Koy, Parola Kaldır, Belge Bilgisi, Gizli Bilgileri Sil, Yorumları Sil, Temizle |
+| Oluşturma (3) | Fatura, Makbuz, Teklif |
+
+- Metin Çıkar, metin katmanını okur veya OCR kullanır (Türkçe ve İngilizce).
+- Parola Koy, AES-256 ile şifreler.
+- Toplu İşlem, 13 işlemden birini çok sayıda dosyada çalıştırır ve sonuçları ZIP dosyası olarak kaydeder.
+- PDF Düzenle sansürleme de yapar: işaretlenen içerik yalnızca örtülmez, dosyadan silinir.
+
+Kabul ölçütleriyle birlikte tüm özellik listesi [docs/FEATURES.tr.md](docs/FEATURES.tr.md) dosyasındadır. Mimari ve geliştirme kuralları [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md) dosyasındadır.
+
+## Bilinen sınırlar
+
+- **Word → PDF:** Metin, satır sonu, sekme, tablo (hücre metni ve çizgileri), sayfa sonu, kalın yazı, yazı boyutu, renk ve hizalama korunur. Özgün yazı tipleri (yerine Noto Sans kullanılır), italik, görseller, üst/alt bilgiler ve dipnotlar korunmaz.
+- **PowerPoint → PDF:** Sayfalar slaydın kendi en-boy oranını kullanır. Metin, şekil, resim (PNG/JPEG/GIF/BMP), tablo, düz arka plan ve şablon süsleri çizilir. Tema yazı tipleri, geçişli dolgular, döndürme, grafikler, SmartArt, EMF/WMF resimler, notlar ve animasyonlar aktarılmaz.
+- **PDF → Word:** Yalnızca metin aktarılır (her satır bir paragraf, sayfa sonları korunur). Yerleşim ve görseller aktarılmaz.
+- **Mevcut metni düzenleme:** Seçilen satır arka plan rengindeki bir kutuyla örtülür ve yeni metin üstüne yazılır. Eski metin dosyada gizli kalır, bu yüzden metin araması onu hâlâ bulabilir. Metni kalıcı olarak silmek için Sansürle'yi kullan.
+- **Sansürleme:** İşaretli sayfalar resme dönüşür; bu yüzden dosya büyür ve yakınlaştırınca o sayfalar daha az net görünür. Sayfanın geri kalanı OCR ile aranabilir kalır, ama OCR hata yapabilir. Yer imleri ve belge özellikleri değişmez.
+- **Görüntüleyicide metin seçme:** Taranmış sayfalarda metin katmanı olmadığı için seçim yapılamaz. Görüntüleyici, PDF'deki "kopyalamaya izin verme" ayarını uygulamaz.
+- **İmza doğrulama:**
+  - Güven zinciri, Ayarlar'da eklediğin kök sertifikalara göre değerlendirilir.
+  - Uygulama çevrimdışı olduğu için iptal durumu (CRL/OCSP) kontrol edilmez.
+  - Zaman damgaları doğrulanmaz.
+- **Alan algılama:** Öneriler çizgilerden, kutulardan ve "Etiket:" metinlerinden üretilir. Her öneriyi gözden geçir.
+- **Windows sürümü:** Derleniyor ama henüz çalıştırılarak denenmedi. Ayrıntılar [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md#sürüm-derleme) dosyasındadır.
+
+## İndirme
+
+Yayımlanan sürümler [Releases](https://github.com/dinler03/sayfix/releases) sayfasında görünür. Bir sürüm yayımlanana kadar aşağıda anlatıldığı gibi kaynaktan derle. Her platform için tek bir dosya vardır:
+
+- `sayfix-linux-x64`: Yalnızca her masaüstü Linux'ta bulunan glibc ve libgcc_s gerekir. X11 ve Wayland desteklenir. Çalıştırılabilir yapıp aç: `chmod +x sayfix-linux-x64 && ./sayfix-linux-x64`.
+- `sayfix-windows-x64.exe`: Kurulum gerekmez.
+
+PDFium kitaplığı ve OCR modelleri dosyanın içine gömülüdür. İlk gerektiklerinde kullanıcının önbellek klasörüne (`~/.cache/sayfix` veya `%LOCALAPPDATA%\Sayfix`) açılırlar. PDFium'un SHA-256 özeti her yüklemeden önce denetlenir.
+
+Komut satırından PDF açmak için: `sayfix dosya.pdf`
+
+## Klavye kısayolları
+
+| Kısayol | İşlev |
+|---|---|
+| Ctrl+O | Dosya aç veya ekle |
+| Ctrl+K veya Ctrl+F | Araç ara |
+| Ctrl+, | Ayarlar |
+| Esc | Araçlara dön |
+| Ctrl+Enter | Aracı çalıştır |
+| Ctrl+S | Sonucu kaydet |
+| Ctrl+P | Yazdır (görüntüleyici) |
+| Ctrl + / Ctrl − veya Ctrl + fare tekerleği | Yakınlaştır ve uzaklaştır (görüntüleyici) |
+| PgUp / PgDn, ← / →, Home / End | Sayfalar arasında gezin (görüntüleyici) |
+| Ctrl+A / Ctrl+C | Tüm metni seç / seçimi kopyala (görüntüleyici) |
+| Ctrl+Z / Ctrl+Y | Geri al / yinele (düzenleyiciler) |
+| Del veya Backspace | Seçili öğeyi sil (düzenleyiciler) |
+| Ok tuşları | Seçili öğeyi taşı (düzenleyiciler); Shift ile 10 pt |
+
+Yazdırma:
+
+- **Linux:** Dosyayı CUPS `lp` komutuyla varsayılan yazıcıya gönderir.
+- **Windows:** Sistemin yazdırma penceresini (GDI) kullanır.
+
+## Kaynaktan derleme
+
+Kararlı Rust (edition 2024), bir C/C++ derleyicisi, **CMake** (Tesseract için) ve internet bağlantısı gerekir. Bağlantı yalnızca **derleme sırasında** PDFium dosyalarını, Tesseract kaynaklarını ve OCR modellerini indirmek için kullanılır.
+
+```bash
+./scripts/fetch-pdfium.sh              # sürümü sabit PDFium dosyaları, SHA-256 denetimli
+cargo test --workspace                 # tüm testler
+cargo run -p sayfix                    # geliştirme sürümü
+./scripts/build-release.sh             # dist/sayfix-linux-x64 (statik C++ çalışma zamanı)
+./scripts/build-release.sh --windows   # dist/sayfix-windows-x64.exe, MinGW ile çapraz derleme
+```
+
+- **Linux'ta Windows için:** Önce `sudo apt install g++-mingw-w64-x86-64` ile MinGW'yi kur.
+- **OCR'sız hızlı derleme:** `cargo build -p sayfix --no-default-features`
+- **Windows'ta (MSVC):** `RUSTFLAGS="-C target-feature=+crt-static" cargo build --release -p sayfix`. [CI iş akışı](.github/workflows/build.yml) aynı ayarları kullanır.
+- **Denetimler:** `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo audit`, `cargo deny check`
+
+## Mimari
+
+- `core/` (`sayfix-core`): Arayüzden bağımsız PDF işlemleri.
+  - PDF yapısı: lopdf
+  - Çizim ve metin: PDFium (pdfium-render)
+  - OCR: Tesseract (tesseract-rs)
+  - Ofis dosyaları: kendi ayrıştırıcıları
+  - Yazı tipi gömme: Noto Sans
+- `app/` (`sayfix`): egui/eframe arayüzü.
+  - Uzun işlemler ilerleme ve iptal desteğiyle arka plan iş parçacığında çalışır.
+  - Çıktı önce geçici bir dosyaya yazılır, sonra yerine taşınır.
+  - Girdi dosyalarının üzerine hiç yazılmaz.
+
+## Lisans
+
+Copyright (C) 2026 dinler03
+
+Sayfix özgür yazılımdır ve **GPL-3.0-or-later** (GNU Genel Kamu Lisansı, sürüm 3 veya sonrası) ile lisanslanmıştır. Tam metin [LICENSE](LICENSE) dosyasındadır.
+
+Bu program yararlı olması umuduyla, ancak HİÇBİR GARANTİ VERİLMEDEN dağıtılır; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK için örtük garanti bile yoktur. Ayrıntılar için lisans metnine bak.
+
+- Üçüncü taraf bileşenlerin listesi: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
+- Tam lisans metinleri ve telif bildirimleri: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)
+- Uygulamanın içinde: Ayarlar > Lisans > Lisansları göster

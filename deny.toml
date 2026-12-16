@@ -1,0 +1,47 @@
+# cargo-deny configuration: licenses, advisories, sources.
+# Sayfix is GPL-3.0-or-later, so dependencies must be compatible with it.
+# GPL-2.0-only is not compatible. AGPL is left out by project choice.
+[graph]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "x86_64-pc-windows-gnu"]
+all-features = true
+
+[advisories]
+# Unmaintained (not vulnerable) crates reviewed and accepted (see CONTRIBUTING.md):
+# chrono (via lopdf) and ttf-parser (fonts; also used by egui).
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono is used only for PDF dates inside lopdf" },
+    { id = "RUSTSEC-2026-0192", reason = "ttf-parser parses only the bundled fonts" },
+]
+
+[licenses]
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "OFL-1.1",
+    "CC0-1.0",
+    "MPL-2.0",
+    "Ubuntu-font-1.0",
+    "GPL-3.0-or-later",
+    "GPL-2.0-or-later",
+    "LGPL-3.0-or-later",
+    "LGPL-2.1-or-later",
+]
+confidence-threshold = 0.8
+# Not every allowed license is in use at the moment.
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

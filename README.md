@@ -1,0 +1,134 @@
+English | [Türkçe](README.tr.md)
+
+# Sayfix
+
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+[![Build and test](https://github.com/dinler03/sayfix/actions/workflows/build.yml/badge.svg)](https://github.com/dinler03/sayfix/actions/workflows/build.yml)
+
+**PDF tools that stay private on your computer.** Sayfix is a desktop PDF application for Windows and Linux. It is a single file, works completely offline, and has an English and Turkish interface.
+
+![Sayfix home screen with the 38 tools in five categories](docs/screenshots/en/home-light.png)
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Home screen, dark theme](docs/screenshots/en/home-dark.png)<br>Home screen, dark theme | ![PDF viewer](docs/screenshots/en/viewer.png)<br>PDF viewer |
+| ![Merge PDF](docs/screenshots/en/merge.png)<br>Merge PDF | ![Compress PDF result](docs/screenshots/en/compress.png)<br>Compress PDF result |
+| ![Edit PDF](docs/screenshots/en/edit.png)<br>Edit PDF | ![Make Fillable](docs/screenshots/en/make-fillable.png)<br>Fillable form with detected fields |
+| ![Invoice](docs/screenshots/en/invoice.png)<br>Invoice | ![Settings](docs/screenshots/en/settings.png)<br>Settings |
+
+## Privacy
+
+- No file or data leaves your computer. The application does not connect to the internet and sends no telemetry.
+- JavaScript inside PDFs never runs (PDFium is built without V8). Links are not opened automatically.
+- Passwords are not written to disk or logs.
+- The output history keeps only the file's location, size, tool and time. It holds at most 50 entries, and you can turn it off or clear it in Settings.
+
+## Tools (38)
+
+| Category | Tools |
+|---|---|
+| Edit (14) | View PDF, Merge PDF, Split PDF, Edit PDF, Make Fillable, Sign PDF, Watermark, Delete Pages, Page Numbers, Reorder Pages, Rotate Pages, Extract Pages, Crop, Header & Footer |
+| Convert (8) | Create PDF, Image to PDF, PDF to Image, PDF to Word, Word to PDF, PowerPoint to PDF, Extract Text / OCR, Extract Images |
+| Optimize (6) | Compress PDF, Flatten PDF, Repair PDF, Compare PDF, Remove Blank Pages, Batch Processing |
+| Secure (7) | Verify Signatures, Protect PDF, Unlock PDF, Document Info, Remove Hidden Info, Remove Comments, Clean Up |
+| Create (3) | Invoice, Receipt, Quote |
+
+- Extract Text reads the text layer or uses OCR (Turkish and English).
+- Protect encrypts with AES-256.
+- Batch Processing runs any of 13 operations on many files and saves the results as a ZIP file.
+- Edit PDF can also redact: the marked content is removed from the file, not just covered.
+
+The full feature list with acceptance criteria is in [docs/FEATURES.md](docs/FEATURES.md). Architecture and development rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Known limits
+
+- **Word → PDF:** Text, line breaks, tabs, tables (cell text and borders), page breaks, bold text, font size, colour and alignment are kept. Original fonts (Noto Sans is used instead), italics, images, headers, footers and footnotes are not.
+- **PowerPoint → PDF:** Pages use the slide's own aspect ratio. Text, shapes, pictures (PNG/JPEG/GIF/BMP), tables, plain backgrounds and template decorations are drawn. Theme fonts, gradient fills, rotation, charts, SmartArt, EMF/WMF pictures, notes and animations are not.
+- **PDF → Word:** Only text is transferred (one paragraph per line, page breaks kept). Layout and images are not.
+- **Editing existing text:** The selected line is covered with a box in the background colour and the new text is written on top. The old text stays hidden in the file, so a text search can still find it. To remove text for good, use Redact.
+- **Redaction:** Pages with marks become images, so the file grows and those pages are less sharp when zoomed in. The rest of the page stays searchable through OCR, which can make mistakes. Bookmarks and document properties are not changed.
+- **Selecting text in the viewer:** Scanned pages have no text layer, so nothing can be selected there. The viewer does not enforce a PDF's "copying not allowed" setting.
+- **Signature verification:**
+  - The trust chain is checked against the root certificates you add in Settings.
+  - Revocation (CRL/OCSP) is not checked, because the application is offline.
+  - Timestamps are not verified.
+- **Field detection:** Suggestions come from lines, boxes and "Label:" texts. Review every suggestion.
+- **Windows version:** It compiles, but it has not been tested by running it yet. Details are in [CONTRIBUTING.md](CONTRIBUTING.md#release-builds).
+
+## Download
+
+Published versions appear on the [Releases](https://github.com/dinler03/sayfix/releases) page. Until a version is published, build from source as described below. There is one file per platform:
+
+- `sayfix-linux-x64`: needs only glibc and libgcc_s, which every desktop Linux has. X11 and Wayland are supported. Make it executable and open it: `chmod +x sayfix-linux-x64 && ./sayfix-linux-x64`.
+- `sayfix-windows-x64.exe`: needs no installation.
+
+The PDFium library and the OCR models are embedded in the file. They are unpacked to the user's cache folder (`~/.cache/sayfix` or `%LOCALAPPDATA%\Sayfix`) when they are first needed. The SHA-256 sum of PDFium is checked before every load.
+
+To open a PDF from the command line: `sayfix file.pdf`
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Ctrl+O | Open or add a file |
+| Ctrl+K or Ctrl+F | Search tools |
+| Ctrl+, | Settings |
+| Esc | Back to the tools |
+| Ctrl+Enter | Run the tool |
+| Ctrl+S | Save the result |
+| Ctrl+P | Print (viewer) |
+| Ctrl + / Ctrl − or Ctrl + mouse wheel | Zoom in and out (viewer) |
+| PgUp / PgDn, ← / →, Home / End | Move between pages (viewer) |
+| Ctrl+A / Ctrl+C | Select all text / copy the selection (viewer) |
+| Ctrl+Z / Ctrl+Y | Undo / redo (editors) |
+| Del or Backspace | Delete the selected item (editors) |
+| Arrow keys | Move the selected item (editors); with Shift, by 10 pt |
+
+Printing:
+
+- **Linux:** sends the file to the default printer with the CUPS `lp` command.
+- **Windows:** uses the system print dialog (GDI).
+
+## Building from source
+
+You need stable Rust (edition 2024), a C/C++ compiler, **CMake** (for Tesseract) and an internet connection. The connection is used only **while building**, to download the PDFium binaries, the Tesseract sources and the OCR models.
+
+```bash
+./scripts/fetch-pdfium.sh              # pinned PDFium binaries, checked with SHA-256
+cargo test --workspace                 # all tests
+cargo run -p sayfix                    # development build
+./scripts/build-release.sh             # dist/sayfix-linux-x64 (static C++ runtime)
+./scripts/build-release.sh --windows   # dist/sayfix-windows-x64.exe, cross-compiled with MinGW
+```
+
+- **Windows from Linux:** first install MinGW with `sudo apt install g++-mingw-w64-x86-64`.
+- **Quick build without OCR:** `cargo build -p sayfix --no-default-features`
+- **On Windows (MSVC):** `RUSTFLAGS="-C target-feature=+crt-static" cargo build --release -p sayfix`. [The CI workflow](.github/workflows/build.yml) uses the same settings.
+- **Checks:** `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo audit`, `cargo deny check`
+
+## Architecture
+
+- `core/` (`sayfix-core`): PDF operations, independent of the interface.
+  - PDF structure: lopdf
+  - Rendering and text: PDFium (pdfium-render)
+  - OCR: Tesseract (tesseract-rs)
+  - Office files: own parsers
+  - Font embedding: Noto Sans
+- `app/` (`sayfix`): the egui/eframe interface.
+  - Long operations run on a background thread, with progress and cancelling.
+  - Output goes to a temporary file first and is then moved into place.
+  - Input files are never overwritten.
+
+## License
+
+Copyright (C) 2026 dinler03
+
+Sayfix is free software, licensed under **GPL-3.0-or-later** (GNU General Public License, version 3 or later). The full text is in [LICENSE](LICENSE).
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the license text for details.
+
+- List of third-party components: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
+- Full license texts and copyright notices: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)
+- In the application: Settings > License > Show licenses

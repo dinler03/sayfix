@@ -1,0 +1,3 @@
+[env]
+# Smaller OCR models (tessdata_fast, Apache-2.0); English and Turkish are embedded.
+TESSERACT_RS_TESSDATA_VARIANT = "fast"

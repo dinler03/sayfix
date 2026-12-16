@@ -1,0 +1,8 @@
+/target
+/vendor/pdfium/
+/dist/
+*.sayfix-tmp
+.vscode/
+.idea/
+*.swp
+.DS_Store

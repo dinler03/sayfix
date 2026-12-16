@@ -1,0 +1,70 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  TESSERACT_RS_TESSDATA_VARIANT: fast
+
+jobs:
+  linux:
+    # Built on 22.04 so the executable runs on glibc 2.35 and newer.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y cmake g++ libxkbcommon-dev libwayland-dev libgl1-mesa-dev
+      - name: Fetch PDFium
+        run: ./scripts/fetch-pdfium.sh
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --workspace
+      - name: Audit
+        run: |
+          cargo install --locked cargo-audit cargo-deny
+          cargo audit --ignore RUSTSEC-2026-0543 --ignore RUSTSEC-2026-0192
+          cargo deny check
+      - name: Release build (single file)
+        run: ./scripts/build-release.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sayfix-linux-x64
+          path: dist/
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Static C runtime: no Visual C++ redistributable needed.
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Fetch PDFium
+        run: ./scripts/fetch-pdfium.sh
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --workspace
+      - name: Release build (single file)
+        run: |
+          cargo build --release -p sayfix
+          mkdir -p dist && cp target/release/sayfix.exe dist/sayfix-windows-x64.exe
+          cp LICENSE THIRD_PARTY_LICENSES.md THIRD_PARTY_NOTICES.txt dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sayfix-windows-x64
+          path: dist/

@@ -1,0 +1,51 @@
+[package]
+name = "sayfix-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish = false
+description = "GUI-independent PDF operations for Sayfix"
+
+[lints]
+workspace = true
+
+[features]
+default = ["ocr"]
+ocr = ["dep:tesseract-rs"]
+
+[dependencies]
+pdfium-render = { version = "0.9.7", default-features = false, features = ["pdfium_latest", "image_latest", "thread_safe"] }
+lopdf = { version = "0.48", default-features = false, features = ["chrono-clock"] }
+thiserror = "2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif", "tiff"] }
+sha2 = "0.10"
+miniz_oxide = "0.8"
+flate2 = "1"
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+roxmltree = "0.21"
+ttf-parser = "0.25"
+subsetter = "0.2"
+serde = { version = "1", features = ["derive"] }
+zeroize = "1"
+getrandom = "0.4"
+cms = "0.2.3"
+x509-cert = "0.2"
+der = { version = "0.7", features = ["oid"] }
+rsa = { version = "0.10", default-features = false, features = ["std", "encoding", "pkcs1v15"] }
+p256 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
+p384 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
+sha1 = { version = "0.11", features = ["oid"] }
+sha2-v11 = { package = "sha2", version = "0.11", features = ["oid"] }
+dirs = "6"
+tesseract-rs = { version = "0.6.1", default-features = false, features = ["embed-tessdata"], optional = true }
+
+[build-dependencies]
+miniz_oxide = "0.8"
+sha2 = "0.10"
+
+[dev-dependencies]
+pdfium-render = { version = "0.9.7", default-features = false, features = ["pdfium_latest", "image_latest", "thread_safe"] }
+tempfile = "3"
