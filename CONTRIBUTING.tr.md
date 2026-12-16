@@ -153,6 +153,8 @@ Windows sürümü derleniyor ama henüz çalıştırılarak denenmedi. Deneyenle
 
 - Her pull request tek bir konuya odaklansın; kullanıcı için neyin değiştiğini anlat.
 - Değişen davranış için test ekle veya var olanı güncelle.
+- Kullanıcının fark edeceği değişiklikleri `CHANGELOG.md` içinde "Unreleased", `CHANGELOG.tr.md` içinde "Yayımlanmadı" başlığının altına yaz.
+- Güvenlik açıklarını herkese açık issue veya pull request ile bildirme; [SECURITY.tr.md](SECURITY.tr.md) dosyasını izle.
 - Bir belgenin iki dildeki sürümünü birlikte güncelle.
 - Kişisel belgeleri test dosyası olarak ekleme. Yenilerini `tests/fixtures/make_fixtures.py` dosyasına ekle; böylece her örnek dosya yeniden üretilebilir. Betik Python 3 ve OpenSSL 3.4 veya yenisini ister.
 - Katkılar, projenin geri kalanı gibi GPL-3.0-or-later ile lisanslanır.

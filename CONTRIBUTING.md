@@ -153,6 +153,8 @@ The Windows build compiles, but it has not been tested by running it yet. Report
 
 - Keep each pull request to one topic, and describe what changes for the user.
 - Add or update tests for changed behaviour.
+- List changes that users will notice under "Unreleased" in `CHANGELOG.md` and "Yayımlanmadı" in `CHANGELOG.tr.md`.
+- Do not report vulnerabilities in a public issue or pull request; follow [SECURITY.md](SECURITY.md).
 - Update both language versions of a document together.
 - Do not add personal documents as fixtures. Add new ones to `tests/fixtures/make_fixtures.py`, so every sample file stays reproducible. The script needs Python 3 and OpenSSL 3.4 or newer.
 - Contributions are licensed under GPL-3.0-or-later, like the rest of the project.

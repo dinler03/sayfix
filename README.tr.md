@@ -40,7 +40,7 @@
 - Toplu İşlem, 13 işlemden birini çok sayıda dosyada çalıştırır ve sonuçları ZIP dosyası olarak kaydeder.
 - PDF Düzenle sansürleme de yapar: işaretlenen içerik yalnızca örtülmez, dosyadan silinir.
 
-Kabul ölçütleriyle birlikte tüm özellik listesi [docs/FEATURES.tr.md](docs/FEATURES.tr.md) dosyasındadır. Mimari ve geliştirme kuralları [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md) dosyasındadır.
+Kabul ölçütleriyle birlikte tüm özellik listesi [docs/FEATURES.tr.md](docs/FEATURES.tr.md) dosyasındadır. Mimari ve geliştirme kuralları [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md), sürümlerdeki değişiklikler [CHANGELOG.tr.md](CHANGELOG.tr.md) dosyasındadır. Güvenlik açığı bildirmek için [SECURITY.tr.md](SECURITY.tr.md) dosyasına bak.
 
 ## Bilinen sınırlar
 

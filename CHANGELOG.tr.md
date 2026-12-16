@@ -1,0 +1,29 @@
+[English](CHANGELOG.md) | Türkçe
+
+# Değişiklik günlüğü
+
+Sayfix'in her sürümündeki önemli değişiklikler. Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) düzenini, sürüm numaraları [Anlamsal Sürümleme](https://semver.org/lang/tr/) kurallarını izler.
+
+## [Yayımlanmadı]
+
+## [0.1.0] - 2026-12-16
+
+İlk sürüm.
+
+### Eklendi
+
+- Beş grupta 38 PDF aracı: Düzenleme (14), Dönüştürme (8), İyileştirme (6), Güvenlik (7) ve Oluşturma (3). Tam liste [docs/FEATURES.tr.md](docs/FEATURES.tr.md) dosyasındadır.
+- Küçük resimler, yakınlaştırma, metin seçme ve yazdırma özellikli PDF görüntüleyici.
+- İşaretlenen içeriği dosyadan silen sansürleme.
+- Modelleri gömülü, Türkçe ve İngilizce OCR.
+- Eklediğin kök sertifikalara göre çevrimdışı imza doğrulama.
+- Türkçe ve İngilizce arayüz, açık ve koyu tema.
+- Linux ve Windows (x64) için tek dosyalık programlar.
+
+### Bilinen sınırlar
+
+- Windows sürümü henüz çalıştırılarak denenmedi.
+- Diğer sınırlar [README](README.tr.md#bilinen-sınırlar) dosyasındadır.
+
+[Yayımlanmadı]: https://github.com/dinler03/sayfix/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/dinler03/sayfix/releases/tag/v0.1.0

@@ -40,7 +40,7 @@ English | [Türkçe](README.tr.md)
 - Batch Processing runs any of 13 operations on many files and saves the results as a ZIP file.
 - Edit PDF can also redact: the marked content is removed from the file, not just covered.
 
-The full feature list with acceptance criteria is in [docs/FEATURES.md](docs/FEATURES.md). Architecture and development rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The full feature list with acceptance criteria is in [docs/FEATURES.md](docs/FEATURES.md). Architecture and development rules are in [CONTRIBUTING.md](CONTRIBUTING.md). Changes in each version are in [CHANGELOG.md](CHANGELOG.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Known limits
 
