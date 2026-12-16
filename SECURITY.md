@@ -40,6 +40,5 @@ These are documented, so they do not need a report:
 
 - Signature checks do not cover revocation (CRL/OCSP) or timestamps, because the application is offline.
 - Retyping a line with Edit PDF leaves the old text hidden in the file. Use Redact to remove it.
-- On Linux, printing writes a temporary copy of the PDF to the system's temporary folder and deletes it after it is sent to the printer. For a password-protected PDF, this copy is not encrypted.
 
 Vulnerabilities in PDFium, Tesseract or another library should also be reported to that project. Tell us too if Sayfix needs an update. The rules for code changes are in [CONTRIBUTING.md](CONTRIBUTING.md#security-rules).

@@ -40,6 +40,5 @@ Bunlar belgelenmiştir, bildirmen gerekmez:
 
 - Uygulama çevrimdışı olduğu için imza denetimi iptal durumunu (CRL/OCSP) ve zaman damgalarını kapsamaz.
 - PDF Düzenle ile yeniden yazılan satırın eski metni dosyada gizli kalır. Silmek için Sansürle'yi kullan.
-- Linux'ta yazdırma, PDF'nin geçici bir kopyasını sistemin geçici klasörüne yazar ve yazıcıya gönderdikten sonra siler. Parola korumalı bir PDF'de bu kopya şifresizdir.
 
 PDFium, Tesseract veya başka bir kitaplıktaki açıklar o projeye de bildirilmelidir. Sayfix'in güncellenmesi gerekiyorsa bize de haber ver. Kod değişikliklerinin kuralları [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md#güvenlik-kuralları) dosyasındadır.
