@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Drawing on pages in *visual* coordinates (points, origin at the bottom-left
 //! of the page as displayed, after /Rotate and CropBox).
 

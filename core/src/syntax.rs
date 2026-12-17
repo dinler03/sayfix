@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! A small reader for PDF object syntax (ISO 32000-1, 7.2 and 7.3). It finds
 //! where a dictionary value sits in the raw file, which a parsed document no
 //! longer tells.

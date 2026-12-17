@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! SVG rasterizing, shared by the app and build.rs.
 
 /// Rasterizes an SVG to straight-alpha RGBA.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Word (.docx) → PDF. Keeps text, line breaks, tabs, table cell text and
 //! explicit page breaks; also bold, font size, colour, alignment, headings,
 //! list bullets and table grid lines. Not kept: fonts (Noto Sans is used),

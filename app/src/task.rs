@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Background work: runs a closure on a thread with progress and cancel.
 
 use sayfix_core::{Error, Job};

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Extract Text: from the text layer, or with OCR (Tesseract, Turkish + English).
 
 use crate::error::{Error, Result};

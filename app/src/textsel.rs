@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Text selection in the viewer: hit testing against PDFium's character
 //! boxes, the selected range across pages, highlight boxes and copied text.
 

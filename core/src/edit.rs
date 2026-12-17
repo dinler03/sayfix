@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Edit PDF and Sign PDF: add text, images, rectangles, ellipses, lines and
 //! arrows; retype existing text; fill form fields.
 //!

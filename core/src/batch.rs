@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Batch Processing: one operation on many PDFs, results in one ZIP.
 //! Files that fail are listed in `errors.txt`; if every file fails the
 //! batch is an error.

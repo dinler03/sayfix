@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Invoice, Receipt and Quote PDFs.
 
 use crate::draw::{Canvas, Rgb};

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Simple rich-text line layout (spans with font face, size, colour; tabs;
 //! forced line breaks; left/centre/right alignment).
 

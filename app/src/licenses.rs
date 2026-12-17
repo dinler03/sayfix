@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! License screen: the GPL and the third-party notices, embedded so that the
 //! single executable always carries them.
 

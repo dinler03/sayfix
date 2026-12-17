@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Page textures for one open document, fed by the render service.
 
 use crate::render_service::{DocId, Event, RenderService};

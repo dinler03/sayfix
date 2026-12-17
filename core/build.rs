@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Embeds the PDFium shared library (compressed) into the crate, so the final
 //! executable is a single file. See CONTRIBUTING.md (Architecture).
 use sha2::{Digest, Sha256};

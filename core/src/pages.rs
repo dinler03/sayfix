@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Page-level operations: merge, extract, delete, reorder, split, rotate, crop.
 
 use crate::error::{Error, Result};

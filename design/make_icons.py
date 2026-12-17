@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 dinler03
 """Generates the Sayfix icon set (39 tools + app icon) as SVG.
 
 Grid 24x24. Every tool icon = category-coloured tile (r=6) + ink glyph

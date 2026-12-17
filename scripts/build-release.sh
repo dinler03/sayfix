@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 dinler03
 # Builds the single-file release executable for the host (Linux x64) or,
 # with --windows, for Windows x64 (cross-compiled with MinGW).
 #

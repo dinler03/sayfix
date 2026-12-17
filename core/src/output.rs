@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Safe output writing: temp file + fsync + rename; never silently overwrites.
 
 use crate::error::{Error, Result};

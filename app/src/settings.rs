@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Settings, recent files/tools and the local output history (no file
 //! contents, no passwords).
 

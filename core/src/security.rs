@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Protect (AES-256) and Unlock.
 
 use crate::error::{Error, Result};

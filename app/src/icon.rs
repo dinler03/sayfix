@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! The window icon, drawn from `design/icons/app-icon.svg`.
 
 pub fn icon_data() -> egui::IconData {

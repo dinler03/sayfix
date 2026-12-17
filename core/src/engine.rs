@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Process-wide PDFium instance, loaded from the copy embedded in the executable.
 
 use crate::error::{Error, Result};

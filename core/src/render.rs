@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! PDFium-backed reading: rendering, page sizes and text with positions.
 
 use crate::engine::pdfium;

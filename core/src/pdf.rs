@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! lopdf helpers: opening (with passwords), saving, page boxes and resources.
 
 use crate::error::{Error, Result};

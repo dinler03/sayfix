@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Make Fillable: real AcroForm fields (text, multi-line text, checkbox,
 //! radio button, drop-down) and field suggestions from page drawings/labels.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Turkish / English text. Strings are written in pairs at the call site:
 //! `t("Open", "Aç")`.
 

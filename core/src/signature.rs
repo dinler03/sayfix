@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Verify Signatures: checks the digital signatures of a PDF offline.
 //!
 //! A PDF signature covers the whole file except one gap, which holds the

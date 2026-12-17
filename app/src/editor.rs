@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Edit PDF, Make Fillable and Sign PDF: a page canvas with an overlay of
 //! items that can be added, selected, moved, resized and deleted, with
 //! undo/redo and keyboard control.

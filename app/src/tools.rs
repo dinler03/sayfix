@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! The catalog of the 39 tools in five groups, with names, descriptions and
 //! search keywords in English and Turkish.
 

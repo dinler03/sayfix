@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 dinler03
 """Generates the download buttons of the README files as SVG.
 
 Same look as the application's main buttons: a pill in a category colour with

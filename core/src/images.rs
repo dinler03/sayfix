@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Embedding images into PDFs and extracting images from PDFs.
 
 use crate::error::{Error, Result};

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 dinler03
 """Creates the sample documents in this folder. Needs Python 3 and OpenSSL 3.4
 or newer (for the signed files); no other packages.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Excel (.xlsx) → PDF. Every visible sheet starts on a new page. Kept: the
 //! stored cell values with their number and date formats, column widths and
 //! row heights (enlarged where the text needs more room), merged cells, fills,

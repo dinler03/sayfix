@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Error type shared by every operation. Messages are English; the app maps
 //! [`Error::code`] to localized text.
 

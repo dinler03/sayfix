@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Remove hidden info, remove comments, sanitize.
 
 use crate::error::Result;

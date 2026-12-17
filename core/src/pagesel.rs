@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Page selection parsing: "1-3, 5, 8-" (1-based, inclusive).
 
 use crate::error::{Error, Result};

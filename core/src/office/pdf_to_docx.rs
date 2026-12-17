@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! PDF → Word: a searchable-text export (one paragraph per text line, page
 //! breaks between pages). Layout, images and fonts are not reproduced.
 

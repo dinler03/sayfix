@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Embeds the application icon and version information into the Windows executable.
 
 #[path = "src/raster.rs"]

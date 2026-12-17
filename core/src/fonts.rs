@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Embedding of the bundled Noto Sans fonts as Type0/CIDFontType2 with
 //! Identity-H encoding and a ToUnicode CMap, so generated text (including
 //! Turkish ç ğ ı İ ö ş ü) renders, searches and copies correctly.

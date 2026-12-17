@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 dinler03
 # Downloads the pinned PDFium binaries (bblanchon/pdfium-binaries, Apache-2.0/BSD-3)
 # that are embedded into the Sayfix executable at build time.
 set -euo pipefail

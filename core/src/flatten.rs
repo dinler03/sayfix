@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Flatten PDF: bakes form-field appearances into page content and removes
 //! the interactive form. Other annotations are kept.
 

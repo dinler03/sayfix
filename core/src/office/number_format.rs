@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Excel number formats: turns a stored number into the text a cell shows,
 //! such as 45000 with `dd.mm.yyyy` into "15.03.2023".
 

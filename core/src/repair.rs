@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Repair PDF: re-save through a tolerant parser, falling back to PDFium.
 
 use crate::error::{Error, Result};

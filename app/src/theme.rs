@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! The "bold & vivid" visual system (see CONTRIBUTING.md): palette, category
 //! colours, fonts, egui style, SVG icons and shared widgets.
 

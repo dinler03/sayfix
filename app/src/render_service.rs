@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! A rendering thread that owns PDFium documents. The UI asks for pages at a
 //! pixel width and receives RGBA images; only requested (visible) pages are
 //! rendered. Newer requests for the same document supersede older ones.

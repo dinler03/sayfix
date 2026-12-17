@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Redaction: removes what is under the marked areas for good.
 //!
 //! A page with redactions is rendered to an image, the areas are painted

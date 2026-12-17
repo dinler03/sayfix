@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Compress PDF: re-encode large images (text stays selectable) or rasterize pages.
 
 use crate::error::Result;

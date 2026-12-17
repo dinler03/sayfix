@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! PDF viewer: continuous scrolling, lazy page rendering, thumbnails, zoom.
 
 use crate::app::App;

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 dinler03
 """Writes THIRD_PARTY_LICENSES.md (the list) and THIRD_PARTY_NOTICES.txt (the
 full license texts, embedded in the application): Rust crates linked into the
 sayfix executable (normal dependencies, Linux and Windows) plus bundled native

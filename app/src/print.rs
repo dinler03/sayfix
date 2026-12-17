@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Printing. Linux: CUPS `lp` (prints PDF directly). Windows: pages are
 //! rendered with PDFium and sent to the printer chosen in the system dialog
 //! through GDI.

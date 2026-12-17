@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! Progress reporting and cooperative cancellation for long operations.
 
 use crate::error::{Error, Result};

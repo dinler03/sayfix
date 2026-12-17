@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 //! PowerPoint (.pptx) → PDF. Each slide becomes one page with the slide's
 //! own size (aspect ratio kept). Drawn: backgrounds (solid), master/layout
 //! decoration, shapes (rectangle, rounded rectangle, ellipse, line; solid fill

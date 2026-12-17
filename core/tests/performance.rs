@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 dinler03
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 //! Large-document behaviour: opening and rendering stay fast because pages
 //! are only rendered on demand.
