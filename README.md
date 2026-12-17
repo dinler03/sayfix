@@ -67,7 +67,6 @@ The full feature list with acceptance criteria is in [docs/FEATURES.md](docs/FEA
   - Revocation (CRL/OCSP) is not checked, because the application is offline.
   - Timestamps are not verified.
 - **Field detection:** Suggestions come from lines, boxes and "Label:" texts. Review every suggestion.
-- **Windows version:** It compiles, but it has not been tested by running it yet. Details are in [CONTRIBUTING.md](CONTRIBUTING.md#release-builds).
 
 ## Download
 

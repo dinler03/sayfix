@@ -67,7 +67,6 @@ Kabul ölçütleriyle birlikte tüm özellik listesi [docs/FEATURES.tr.md](docs/
   - Uygulama çevrimdışı olduğu için iptal durumu (CRL/OCSP) kontrol edilmez.
   - Zaman damgaları doğrulanmaz.
 - **Alan algılama:** Öneriler çizgilerden, kutulardan ve "Etiket:" metinlerinden üretilir. Her öneriyi gözden geçir.
-- **Windows sürümü:** Derleniyor ama henüz çalıştırılarak denenmedi. Ayrıntılar [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md#sürüm-derleme) dosyasındadır.
 
 ## İndirme
 

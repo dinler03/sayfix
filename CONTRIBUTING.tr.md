@@ -140,8 +140,6 @@ Sonuçlar lisans dosyalarıyla birlikte `dist/` klasörüne yazılır.
 - **Linux'ta Windows için:** `g++-mingw-w64-x86-64` paketini kur. Betik POSIX iş parçacığı modelini seçer, Tesseract için gereken bayrakları ve bağlantıları ekler. Ek DLL gerekmez.
 - **Windows'ta:** CI, MSVC ve statik C çalışma zamanı ile derler.
 
-Windows sürümü derleniyor ama henüz çalıştırılarak denenmedi. Deneyenlerin geri bildirimi değerlidir.
-
 ## Bağımlılıklar ve lisanslar
 
 - Sayfix GPL-3.0-or-later lisanslıdır; bu yüzden her bağımlılık bu lisansla uyumlu olmalıdır. İzin verici lisanslar (MIT, Apache-2.0, BSD ve benzerleri), MPL-2.0 ve "or later" biçimindeki GPL ve LGPL sürümleri kullanılabilir.

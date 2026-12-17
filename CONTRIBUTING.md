@@ -140,8 +140,6 @@ The results go to `dist/`, together with the license files.
 - **Windows from Linux:** install `g++-mingw-w64-x86-64`. The script selects the POSIX thread model and adds the flags and links that Tesseract needs. No extra DLLs are required.
 - **Windows on Windows:** CI builds with MSVC and a static C runtime.
 
-The Windows build compiles, but it has not been tested by running it yet. Reports are welcome.
-
 ## Dependencies and licenses
 
 - Sayfix is GPL-3.0-or-later, so every dependency must be compatible with that license. Permissive licenses (MIT, Apache-2.0, BSD and similar), MPL-2.0, and GPL or LGPL "or later" versions are fine.
