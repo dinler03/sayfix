@@ -199,6 +199,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                                         | crate::tools::Tool::MakePdf
                                         | crate::tools::Tool::ImageToPdf
                                         | crate::tools::Tool::WordToPdf
+                                        | crate::tools::Tool::ExcelToPdf
                                         | crate::tools::Tool::PptToPdf
                                         | crate::tools::Tool::Invoice
                                         | crate::tools::Tool::Receipt

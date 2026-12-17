@@ -192,6 +192,10 @@ pub fn parse(xml: &str) -> Result<roxmltree::Document<'_>> {
         nodes_limit: 4_000_000,
         ..Default::default()
     };
-    roxmltree::Document::parse_with_options(xml, options)
-        .map_err(|e| Error::Unreadable(format!("damaged XML: {e}")))
+    roxmltree::Document::parse_with_options(xml, options).map_err(|e| match e {
+        roxmltree::Error::NodesLimitReached => {
+            Error::TooLarge("a part has too many elements".into())
+        }
+        e => Error::Unreadable(format!("damaged XML: {e}")),
+    })
 }

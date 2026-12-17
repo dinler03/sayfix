@@ -48,7 +48,7 @@ The network is used only while building. The application itself never connects.
 - **PDFium for reading and rendering.** The shared library is compressed into the executable. On first use it is unpacked to the cache folder, and its SHA-256 sum is checked before every load. There is no reliable prebuilt static library.
 - **lopdf for changing PDF structure.** Merging, splitting, forms, metadata and AES-256 encryption use it. Repair falls back to PDFium when lopdf cannot read a file.
 - **Tesseract for OCR.** It is linked statically, with the Turkish and English models embedded.
-- **Own DOCX and PPTX readers.** No office suite is required. Text stays selectable; complex layouts are simplified.
+- **Own DOCX, XLSX and PPTX readers.** No office suite is required. Text stays selectable; complex layouts are simplified.
 - **Embedded Noto Sans for generated text.** Text is written with subset fonts and a Unicode map, so Turkish letters display, search and copy correctly.
 - **`rfd` with the XDG portal.** File dialogs work on Linux without linking GTK.
 

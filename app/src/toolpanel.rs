@@ -198,6 +198,7 @@ fn accepts(tool: Tool) -> (&'static str, &'static [&'static str], bool) {
             true,
         ),
         Tool::WordToPdf => ("Word", &["docx"], false),
+        Tool::ExcelToPdf => ("Excel", &["xlsx", "xlsm"], false),
         Tool::PptToPdf => ("PowerPoint", &["pptx"], false),
         Tool::Merge | Tool::Batch | Tool::Compare => ("PDF", &["pdf"], true),
         _ => ("PDF", &["pdf"], false),
@@ -210,6 +211,7 @@ fn wants_pdf(tool: Tool) -> bool {
         Tool::ImageToPdf
             | Tool::MakePdf
             | Tool::WordToPdf
+            | Tool::ExcelToPdf
             | Tool::PptToPdf
             | Tool::Invoice
             | Tool::Receipt
@@ -271,7 +273,7 @@ pub fn action_label(tool: Tool) -> &'static str {
         Tool::MakePdf | Tool::ImageToPdf => t("Create PDF", "PDF oluştur"),
         Tool::PdfToImage => t("Convert to images", "Görsele çevir"),
         Tool::PdfToWord => t("Convert to Word", "Word'e çevir"),
-        Tool::WordToPdf | Tool::PptToPdf => t("Convert to PDF", "PDF'ye çevir"),
+        Tool::WordToPdf | Tool::ExcelToPdf | Tool::PptToPdf => t("Convert to PDF", "PDF'ye çevir"),
         Tool::ExtractText => t("Extract text", "Metni çıkar"),
         Tool::ExtractImages => t("Extract images", "Görselleri çıkar"),
         Tool::Compress => t("Compress", "Sıkıştır"),
@@ -312,6 +314,10 @@ fn empty_heading(tool: Tool) -> &'static str {
         Tool::WordToPdf => t(
             "Add a Word (.docx) file to start",
             "Başlamak için bir Word (.docx) dosyası ekle",
+        ),
+        Tool::ExcelToPdf => t(
+            "Add an Excel (.xlsx) file to start",
+            "Başlamak için bir Excel (.xlsx) dosyası ekle",
         ),
         Tool::PptToPdf => t(
             "Add a PowerPoint (.pptx) file to start",
@@ -1267,6 +1273,9 @@ fn options_ui(app: &mut App, ui: &mut egui::Ui, tool: Tool) {
         Tool::WordToPdf => {
             ui.label(t("Keeps text, line breaks, tabs, tables (cell text and grid), page breaks, bold, sizes, colours and alignment. Not kept: fonts (Noto Sans is used), italics, images, headers/footers.", "Metin, satır sonları, sekmeler, tablolar (hücre metni ve çizgiler), sayfa sonları, kalın, boyut, renk ve hizalama korunur. Korunmayanlar: yazı tipleri (Noto Sans kullanılır), italik, görseller, üst/alt bilgiler."));
         }
+        Tool::ExcelToPdf => {
+            ui.label(t("Every visible sheet starts on a new page; wide sheets are turned or made smaller. Values, number and date formats, column widths, merged cells, colours and borders are kept. Not kept: fonts (Noto Sans is used), charts, pictures, conditional formatting and table styles. Formulas show their last saved result.", "Görünen her sayfa yeni bir PDF sayfasında başlar; geniş sayfalar yan çevrilir veya küçültülür. Değerler, sayı ve tarih biçimleri, sütun genişlikleri, birleşik hücreler, renkler ve kenarlıklar korunur. Korunmayanlar: yazı tipleri (Noto Sans kullanılır), grafikler, resimler, koşullu biçimlendirme ve tablo stilleri. Formüller son kaydedilen sonucu gösterir."));
+        }
         Tool::PptToPdf => {
             ui.label(t("Each slide becomes a page with the slide's own shape. Text, shapes, pictures and tables are drawn; theme fonts, gradients, charts, SmartArt and animations are not.", "Her slayt kendi oranında bir sayfa olur. Metin, şekiller, resimler ve tablolar çizilir; tema yazı tipleri, geçişli dolgular, grafikler, SmartArt ve animasyonlar çizilmez."));
         }
@@ -2188,6 +2197,42 @@ pub fn start(app: &mut App, ctx: &egui::Context, tool: Tool) {
                     sayfix_core::office::docx::to_pdf(f.bytes.as_ref().clone(), job)?,
                     id,
                     None,
+                ))
+            })
+        }
+        Tool::ExcelToPdf => {
+            let Ok(f) = single_input(app) else { return };
+            let turkish = is_tr();
+            Box::new(move |job| {
+                let out =
+                    sayfix_core::office::xlsx::to_pdf(f.bytes.as_ref().clone(), turkish, job)?;
+                let mut notes = Vec::new();
+                if out.skipped > 0 {
+                    notes.push(format!(
+                        "{} {}",
+                        t(
+                            "Charts and pictures left out:",
+                            "Aktarılmayan grafik ve resim sayısı:"
+                        ),
+                        out.skipped
+                    ));
+                }
+                if out.uncalculated > 0 {
+                    notes.push(format!(
+                        "{} {}",
+                        t(
+                            "Formulas without a saved result, shown empty (open and save the file in Excel first):",
+                            "Kayıtlı sonucu olmadığı için boş görünen formül sayısı (dosyayı önce Excel'de açıp kaydet):"
+                        ),
+                        out.uncalculated
+                    ));
+                }
+                let msg = (!notes.is_empty()).then(|| notes.join("\n"));
+                Ok(pdf_output(
+                    format!("{}.pdf", stem(&f.name)),
+                    out.pdf,
+                    id,
+                    msg,
                 ))
             })
         }

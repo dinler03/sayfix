@@ -138,6 +138,10 @@ fn translate_invalid(msg: &str) -> String {
             "this Word document contains no text",
             "Bu Word belgesinin içinde metin yok",
         ),
+        (
+            "this workbook has no cells to print",
+            "Bu çalışma kitabında yazdırılacak hücre yok",
+        ),
         ("this presentation has no slides", "Bu sunumda slayt yok"),
         ("choose at least one image", "En az bir görsel seç"),
         ("choose at least two PDFs", "En az iki PDF seç"),

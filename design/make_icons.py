@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the Sayfix icon set (38 tools + app icon) as SVG.
+"""Generates the Sayfix icon set (39 tools + app icon) as SVG.
 
 Grid 24x24. Every tool icon = category-coloured tile (r=6) + ink glyph
 (stroke 1.6, round joins) with white paper shapes. Pages always carry the
@@ -37,6 +37,12 @@ def doc(x, y, w, h):  # word-processor document: rounded, no fold, text lines
         yy = y + 2.6 + i * 2.6
         s += line(x + 1.8, yy, x + w - (1.8 if i < 2 else 3.6), yy, 1.3)
     return s
+
+def sheet(x, y, w, h):  # spreadsheet: head row and grid
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1.2" fill="{PAPER}" {A}/>'
+            + f'<rect x="{x}" y="{y}" width="{w}" height="3.2" rx="1.2" fill="{INK}"/>'
+            + line(x + w * 0.42, y + 3.2, x + w * 0.42, y + h, 1.2)
+            + line(x, y + (h + 3.2) / 2, x + w, y + (h + 3.2) / 2, 1.2))
 
 def slide(x, y, w, h):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1" fill="{PAPER}" {A}/>'
@@ -76,6 +82,7 @@ G = {
  "pdf-to-image": ("convert", page(2.8, 5.5, 7.8, 11, f=2.4) + arrow_r(9.6, 15.5, 3.4) + picture(12.8, 9.5, 8.4, 7)),
  "pdf-to-word": ("convert", page(2.8, 5, 7.6, 10.5, f=2.4) + arrow_r(9.4, 16, 3.4) + doc(12.6, 8.5, 8.6, 10.5)),
  "word-to-pdf": ("convert", doc(2.8, 5, 8.6, 10.5) + arrow_r(9.8, 16.4, 3.2) + page(13.4, 8.5, 7.8, 10.5, f=2.4)),
+ "excel-to-pdf": ("convert", sheet(2.6, 5, 9.2, 10) + arrow_r(9.8, 17.4, 3.2) + page(13.4, 8.5, 7.8, 10.5, f=2.4)),
  "powerpoint-to-pdf": ("convert", slide(2.5, 4.5, 10, 6.5) + arrow_r(9.2, 17, 3.4) + page(13.4, 8.5, 7.8, 10.5, f=2.4)),
  "extract-text": ("convert", p("M3.5 7.5V4.5A1 1 0 0 1 4.5 3.5H7.5M16.5 3.5H19.5A1 1 0 0 1 20.5 4.5V7.5M20.5 16.5V19.5A1 1 0 0 1 19.5 20.5H16.5M7.5 20.5H4.5A1 1 0 0 1 3.5 19.5V16.5") + line(7.5, 8, 16.5, 8, 2.4) + line(12, 8, 12, 17, 2.4)),
  "extract-images": ("convert", page(3.5, 5, 11, 15) + picture(11, 3.2, 9.5, 7.6) + p("M8 15.5L11 12.5M9 12.3H11.2V14.5")),

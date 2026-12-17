@@ -48,7 +48,7 @@ Ağ yalnızca derleme sırasında kullanılır. Uygulamanın kendisi hiçbir zam
 - **Okuma ve çizim için PDFium.** Paylaşımlı kitaplık sıkıştırılıp programın içine gömülür. İlk kullanımda önbellek klasörüne açılır ve her yüklemeden önce SHA-256 özeti denetlenir. Güvenilir bir hazır statik kitaplık yoktur.
 - **PDF yapısını değiştirmek için lopdf.** Birleştirme, bölme, formlar, belge bilgileri ve AES-256 şifreleme bununla yapılır. lopdf bir dosyayı okuyamazsa Onar aracı PDFium'u dener.
 - **OCR için Tesseract.** Statik bağlanır; Türkçe ve İngilizce modeller gömülüdür.
-- **Kendi DOCX ve PPTX okuyucularımız.** Ofis yazılımı gerekmez. Metin seçilebilir kalır, karmaşık yerleşimler sadeleşir.
+- **Kendi DOCX, XLSX ve PPTX okuyucularımız.** Ofis yazılımı gerekmez. Metin seçilebilir kalır, karmaşık yerleşimler sadeleşir.
 - **Üretilen metin için gömülü Noto Sans.** Metin, alt kümelenmiş yazı tipi ve Unicode eşlemesiyle yazılır. Böylece Türkçe harfler doğru görünür, aranır ve kopyalanır.
 - **XDG portalı ile `rfd`.** Dosya pencereleri Linux'ta GTK'ya bağlanmadan çalışır.
 

@@ -23,7 +23,7 @@ Her aracın girdisi, seçenekleri, sınır durumları ve kabul ölçütleri. Mod
 | 13 | Kırpma | PDF → PDF | kenar başına %0–45 | döndürülmüş sayfa kenar eşlemesi | `pages::crop` | KÖ: %10 kırpma → CropBox genişlik/yükseklik %80 |
 | 14 | Üst/Alt Bilgi | PDF → PDF | üst, alt metin, `{n}`/`{total}`, boyut 8–48, sayfa no | boş alt + sayfa no → "Sayfa {n} / {total}" | `stamp::header_footer` | KÖ: her sayfada üst ve alt metin çıkarılır |
 
-## Dönüştürme (8)
+## Dönüştürme (9)
 
 | # | Araç | Girdi → Çıktı | Seçenekler | Sınır durumları | Modül | Kabul ölçütü |
 |---|---|---|---|---|---|---|
@@ -32,37 +32,38 @@ Her aracın girdisi, seçenekleri, sınır durumları ve kabul ölçütleri. Mod
 | 17 | PDF'den Görsel | PDF → PNG/JPG (ZIP) | biçim, DPI/ölçek, kalite, sayfa seçimi | çok sayfa → ZIP | `render::export_images` | KÖ: 3 sayfa → 3 görsel, boyut = sayfa×DPI/72 |
 | 18 | PDF'den Word | PDF → DOCX | — | metin yok → hata | `office::pdf_to_docx::convert` | KÖ: DOCX açılır (zip+XML geçerli), metin satırları ve sayfa sonları var |
 | 19 | Word'den PDF | DOCX → PDF | — | .doc reddi, 128 MB, 4000 girdi, XML 16 MB, metin yok | `office::docx::to_pdf` | KÖ: metin, satır sonu, sekme, tablo hücre metni, sayfa sonu korunur; Türkçe metin çıkarılabilir |
-| 20 | PowerPoint'ten PDF | PPTX → PDF | — | 128 MB, 250 slayt | `office::pptx::to_pdf` | KÖ: sayfa boyutu = slayt oranı (16:9 → 960×540 pt); slayt metni çıkarılabilir |
-| 21 | Metin Çıkarma / OCR | PDF → TXT | metin katmanı / OCR; OCR sayfa sınırı | metin yok uyarısı | `ocr::text_layer`, `ocr::ocr` | KÖ: metin katmanı doğru; OCR görüntü-PDF'de Türkçe kelimeyi (ör. "Çalışma") bulur |
-| 22 | Görsel Çıkarma | PDF → görseller (ZIP) | — | görsel yok | `images::extract` | KÖ: gömülü 2 görsel → 2 dosya, piksel boyutu eşit |
+| 20 | Excel'den PDF | XLSX, XLSM → PDF | — | .xls ve şifreli dosya reddi, 500.000 hücre, 64 MB hücre metni, 1000 sayfa, XML 16 MB, gizli sayfa, satır ve sütunlar, geniş sayfalar, kayıtlı sonucu olmayan formüller | `office::xlsx::to_pdf` | KÖ: görünen her sayfa yeni sayfada başlar; tarih, para ve yüzde hücredeki gibi görünür; uzun sayfanın her satırı tam bir sayfada yer alır; dar sütun ve satırlar metne göre büyür; sayılar hiç kesilmez; Türkçe metin çıkarılabilir |
+| 21 | PowerPoint'ten PDF | PPTX → PDF | — | 128 MB, 250 slayt | `office::pptx::to_pdf` | KÖ: sayfa boyutu = slayt oranı (16:9 → 960×540 pt); slayt metni çıkarılabilir |
+| 22 | Metin Çıkarma / OCR | PDF → TXT | metin katmanı / OCR; OCR sayfa sınırı | metin yok uyarısı | `ocr::text_layer`, `ocr::ocr` | KÖ: metin katmanı doğru; OCR görüntü-PDF'de Türkçe kelimeyi (ör. "Çalışma") bulur |
+| 23 | Görsel Çıkarma | PDF → görseller (ZIP) | — | görsel yok | `images::extract` | KÖ: gömülü 2 görsel → 2 dosya, piksel boyutu eşit |
 
 ## İyileştirme (6)
 
 | # | Araç | Girdi → Çıktı | Seçenekler | Sınır durumları | Modül | Kabul ölçütü |
 |---|---|---|---|---|---|---|
-| 23 | Sıkıştırma | PDF → PDF | hafif/dengeli/güçlü; rasterleştir | büyürse orijinal korunur | `compress` | KÖ: büyük JPEG içeren PDF küçülür, sayfa sayısı ve metin korunur |
-| 24 | Düzleştirme | PDF → PDF | — | form yoksa aynen kaydet | `flatten` | KÖ: çıktıda /AcroForm alanı yok, alan değeri sayfa metninde |
-| 25 | Onarma | PDF → PDF | — | açılamayan dosya | `repair` | KÖ: xref'i bozuk dosya onarılır ve açılır |
-| 26 | Karşılaştırma | 2 PDF → rapor | — | sayfa sayısı farklı | `compare` | KÖ: farklı sayfa numaraları doğru, benzerlik oranı |
-| 27 | Boş Sayfa Silme | PDF → PDF | eşik | hepsi boş → hata | `blank` | KÖ: 1 boş sayfa algılanır ve silinir |
-| 28 | Toplu İşlem | N PDF → ZIP | 13 işlem | kısmi hata → `errors.txt`, hepsi hata → hata | `batch` | KÖ: 13 işlemin her biri 2 dosyada çalışır, ZIP'te çıktı ve gerekirse errors.txt |
+| 24 | Sıkıştırma | PDF → PDF | hafif/dengeli/güçlü; rasterleştir | büyürse orijinal korunur | `compress` | KÖ: büyük JPEG içeren PDF küçülür, sayfa sayısı ve metin korunur |
+| 25 | Düzleştirme | PDF → PDF | — | form yoksa aynen kaydet | `flatten` | KÖ: çıktıda /AcroForm alanı yok, alan değeri sayfa metninde |
+| 26 | Onarma | PDF → PDF | — | açılamayan dosya | `repair` | KÖ: xref'i bozuk dosya onarılır ve açılır |
+| 27 | Karşılaştırma | 2 PDF → rapor | — | sayfa sayısı farklı | `compare` | KÖ: farklı sayfa numaraları doğru, benzerlik oranı |
+| 28 | Boş Sayfa Silme | PDF → PDF | eşik | hepsi boş → hata | `blank` | KÖ: 1 boş sayfa algılanır ve silinir |
+| 29 | Toplu İşlem | N PDF → ZIP | 13 işlem | kısmi hata → `errors.txt`, hepsi hata → hata | `batch` | KÖ: 13 işlemin her biri 2 dosyada çalışır, ZIP'te çıktı ve gerekirse errors.txt |
 
 ## Güvenlik (7)
 
 | # | Araç | Girdi → Çıktı | Seçenekler | Sınır durumları | Modül | Kabul ölçütü |
 |---|---|---|---|---|---|---|
-| 29 | İmza Doğrulama | PDF → rapor | parola | en fazla 32 imza, imza başına 4 MB | `signature` | KÖ: RSA, P-256 ve SHA-1 biçimli test imzaları geçerli; 1 bayt değişince veya imza boşluğuna başka veri gizlenince geçersiz |
-| 30 | Parola Koyma | PDF → şifreli PDF | parola (≥4) | boş/boşluk parola reddi | `security::protect` | KÖ: parolasız açılmaz, doğru parolayla açılır, içerik aynı |
-| 31 | Parola Kaldırma | şifreli PDF → PDF | parola | yanlış parola → hata | `security::unlock` | KÖ: yanlış parola reddedilir; doğruyla /Encrypt'siz çıktı |
-| 32 | Belge Bilgisi | PDF → PDF | başlık, yazar, konu, anahtar kelimeler, oluşturan, üreten; tümünü temizle | Türkçe karakter | `metadata` | KÖ: Türkçe başlık yazılır ve geri okunur |
-| 33 | Gizli Bilgileri Silme | PDF → PDF | — | XMP, Info, katalog eylemleri | `clean::remove_hidden_info` | KÖ: Info, /Metadata, /OpenAction, /AA, JS adları yok |
-| 34 | Yorumları Silme | PDF → PDF | — | Widget'lar korunur | `clean::remove_annotations` | KÖ: Widget dışı açıklama kalmaz, form alanları kalır |
-| 35 | Temizleme | PDF → PDF | — | — | `clean::sanitize` | KÖ: 33+34 birlikte |
+| 30 | İmza Doğrulama | PDF → rapor | parola | en fazla 32 imza, imza başına 4 MB | `signature` | KÖ: RSA, P-256 ve SHA-1 biçimli test imzaları geçerli; 1 bayt değişince veya imza boşluğuna başka veri gizlenince geçersiz |
+| 31 | Parola Koyma | PDF → şifreli PDF | parola (≥4) | boş/boşluk parola reddi | `security::protect` | KÖ: parolasız açılmaz, doğru parolayla açılır, içerik aynı |
+| 32 | Parola Kaldırma | şifreli PDF → PDF | parola | yanlış parola → hata | `security::unlock` | KÖ: yanlış parola reddedilir; doğruyla /Encrypt'siz çıktı |
+| 33 | Belge Bilgisi | PDF → PDF | başlık, yazar, konu, anahtar kelimeler, oluşturan, üreten; tümünü temizle | Türkçe karakter | `metadata` | KÖ: Türkçe başlık yazılır ve geri okunur |
+| 34 | Gizli Bilgileri Silme | PDF → PDF | — | XMP, Info, katalog eylemleri | `clean::remove_hidden_info` | KÖ: Info, /Metadata, /OpenAction, /AA, JS adları yok |
+| 35 | Yorumları Silme | PDF → PDF | — | Widget'lar korunur | `clean::remove_annotations` | KÖ: Widget dışı açıklama kalmaz, form alanları kalır |
+| 36 | Temizleme | PDF → PDF | — | — | `clean::sanitize` | KÖ: 34+35 birlikte |
 
 ## Oluşturma (3)
 
 | # | Araç | Girdi → Çıktı | Seçenekler | Sınır durumları | Modül | Kabul ölçütü |
 |---|---|---|---|---|---|---|
-| 36 | Fatura | form → PDF | gönderen/alıcı, kalemler, para birimi, vergi, not, logo, vade | çok kalem → çok sayfa | `business` | KÖ: toplamlar doğru (ara toplam, vergi, toplam), Türkçe metin çıkarılır |
-| 37 | Makbuz | form → PDF | + ödeme yöntemi, ödeme tarihi | — | `business` | KÖ: "Makbuz" başlığı ve ödenen tutar |
-| 38 | Teklif | form → PDF | + geçerlilik tarihi | — | `business` | KÖ: "Teklif" başlığı ve geçerlilik |
+| 37 | Fatura | form → PDF | gönderen/alıcı, kalemler, para birimi, vergi, not, logo, vade | çok kalem → çok sayfa | `business` | KÖ: toplamlar doğru (ara toplam, vergi, toplam), Türkçe metin çıkarılır |
+| 38 | Makbuz | form → PDF | + ödeme yöntemi, ödeme tarihi | — | `business` | KÖ: "Makbuz" başlığı ve ödenen tutar |
+| 39 | Teklif | form → PDF | + geçerlilik tarihi | — | `business` | KÖ: "Teklif" başlığı ve geçerlilik |

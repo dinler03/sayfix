@@ -7,7 +7,7 @@ English | [Türkçe](README.tr.md)
 
 **PDF tools that stay private on your computer.** Sayfix is a desktop PDF application for Windows and Linux. It is a single file, works completely offline, and has an English and Turkish interface.
 
-![Sayfix home screen with the 38 tools in five categories](docs/screenshots/en/home-light.png)
+![Sayfix home screen with the 39 tools in five categories](docs/screenshots/en/home-light.png)
 
 ## Screenshots
 
@@ -15,6 +15,7 @@ English | [Türkçe](README.tr.md)
 |---|---|
 | ![Home screen, dark theme](docs/screenshots/en/home-dark.png)<br>Home screen, dark theme | ![PDF viewer](docs/screenshots/en/viewer.png)<br>PDF viewer |
 | ![Merge PDF](docs/screenshots/en/merge.png)<br>Merge PDF | ![Compress PDF result](docs/screenshots/en/compress.png)<br>Compress PDF result |
+| ![Excel to PDF](docs/screenshots/en/excel-to-pdf.png)<br>Excel to PDF | ![PDF made from an Excel workbook](docs/screenshots/en/excel-result.png)<br>The PDF made from the workbook |
 | ![Edit PDF](docs/screenshots/en/edit.png)<br>Edit PDF | ![Make Fillable](docs/screenshots/en/make-fillable.png)<br>Fillable form with detected fields |
 | ![Invoice](docs/screenshots/en/invoice.png)<br>Invoice | ![Settings](docs/screenshots/en/settings.png)<br>Settings |
 
@@ -25,12 +26,12 @@ English | [Türkçe](README.tr.md)
 - Passwords are not written to disk or logs.
 - The output history keeps only the file's location, size, tool and time. It holds at most 50 entries, and you can turn it off or clear it in Settings.
 
-## Tools (38)
+## Tools (39)
 
 | Category | Tools |
 |---|---|
 | Edit (14) | View PDF, Merge PDF, Split PDF, Edit PDF, Make Fillable, Sign PDF, Watermark, Delete Pages, Page Numbers, Reorder Pages, Rotate Pages, Extract Pages, Crop, Header & Footer |
-| Convert (8) | Create PDF, Image to PDF, PDF to Image, PDF to Word, Word to PDF, PowerPoint to PDF, Extract Text / OCR, Extract Images |
+| Convert (9) | Create PDF, Image to PDF, PDF to Image, PDF to Word, Word to PDF, Excel to PDF, PowerPoint to PDF, Extract Text / OCR, Extract Images |
 | Optimize (6) | Compress PDF, Flatten PDF, Repair PDF, Compare PDF, Remove Blank Pages, Batch Processing |
 | Secure (7) | Verify Signatures, Protect PDF, Unlock PDF, Document Info, Remove Hidden Info, Remove Comments, Clean Up |
 | Create (3) | Invoice, Receipt, Quote |
@@ -45,6 +46,13 @@ The full feature list with acceptance criteria is in [docs/FEATURES.md](docs/FEA
 ## Known limits
 
 - **Word → PDF:** Text, line breaks, tabs, tables (cell text and borders), page breaks, bold text, font size, colour and alignment are kept. Original fonts (Noto Sans is used instead), italics, images, headers, footers and footnotes are not.
+- **Excel → PDF:**
+  - Kept: cell values with their number and date formats, column widths and row heights (enlarged where the text needs more room), merged cells, fills, borders, bold text, font size, colour, alignment, print area and page breaks.
+  - Not kept: original fonts (Noto Sans is used instead), italics, charts, pictures, conditional formatting, table styles, comments, headers, footers and repeated title rows.
+  - Very long text in one cell is cut where Excel's largest row height ends.
+  - Macro workbooks (.xlsm) open too, but macros never run.
+  - Formulas are not calculated; the last saved result is shown. Old .xls files and workbooks with an opening password cannot be read.
+  - Decimal separators and month names follow the interface language.
 - **PowerPoint → PDF:** Pages use the slide's own aspect ratio. Text, shapes, pictures (PNG/JPEG/GIF/BMP), tables, plain backgrounds and template decorations are drawn. Theme fonts, gradient fills, rotation, charts, SmartArt, EMF/WMF pictures, notes and animations are not.
 - **PDF → Word:** Only text is transferred (one paragraph per line, page breaks kept). Layout and images are not.
 - **Editing existing text:** The selected line is covered with a box in the background colour and the new text is written on top. The old text stays hidden in the file, so a text search can still find it. To remove text for good, use Redact.

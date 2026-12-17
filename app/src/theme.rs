@@ -264,6 +264,7 @@ static SVG: &[(&str, &[u8])] = icons!(
     "pdf-to-image",
     "pdf-to-word",
     "word-to-pdf",
+    "excel-to-pdf",
     "powerpoint-to-pdf",
     "extract-text",
     "extract-images",

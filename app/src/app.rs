@@ -944,7 +944,7 @@ impl App {
                         ui.set_width(text_w);
                         ui.label(theme::h(t("Your file\nstays on\nyour computer.", "Dosyan\nbilgisayarında\nkalır."), size).line_height(Some(size * 0.97)));
                         ui.add_space(10.0);
-                        ui.label(RichText::new(t("38 tools, no internet, no uploads. Drop a PDF and choose what to do.", "38 araç, internet bağlantısı yok, yükleme yok. Bir PDF bırak, ne yapmak istediğini seç.")).size(16.0).color(p.muted));
+                        ui.label(RichText::new(t("39 tools, no internet, no uploads. Drop a PDF and choose what to do.", "39 araç, internet bağlantısı yok, yükleme yok. Bir PDF bırak, ne yapmak istediğini seç.")).size(16.0).color(p.muted));
                     });
                     self.drop_zone(ui, p, Vec2::new(zone_w, height - 40.0), Vec2::new(zone_w - 110.0, 128.0), false);
                 });
@@ -1016,8 +1016,8 @@ impl App {
                         ));
                         ui.label(
                             RichText::new(t(
-                                "38 tools · offline · no uploads",
-                                "38 araç · çevrimdışı · yükleme yok",
+                                "39 tools · offline · no uploads",
+                                "39 araç · çevrimdışı · yükleme yok",
                             ))
                             .size(15.0)
                             .color(p.muted),

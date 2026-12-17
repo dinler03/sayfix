@@ -6,6 +6,12 @@ Notable changes in each version of Sayfix. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
+### Added
+
+- Excel to PDF: converts `.xlsx` workbooks with their number formats, colours, borders and merged cells.
+
 ## [0.1.0] - 2026-12-17
 
 First version.
@@ -25,5 +31,6 @@ First version.
 - The Windows version has not been tested by running it yet.
 - Other limits are listed in the [README](README.md#known-limits).
 
-[Unreleased]: https://github.com/dinler03/sayfix/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/dinler03/sayfix/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/dinler03/sayfix/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/dinler03/sayfix/releases/tag/v0.1.0

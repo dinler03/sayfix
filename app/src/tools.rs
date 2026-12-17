@@ -1,4 +1,4 @@
-//! The catalog of the 38 tools in five groups, with names, descriptions and
+//! The catalog of the 39 tools in five groups, with names, descriptions and
 //! search keywords in English and Turkish.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -55,6 +55,7 @@ pub enum Tool {
     PdfToImage,
     PdfToWord,
     WordToPdf,
+    ExcelToPdf,
     PptToPdf,
     ExtractText,
     ExtractImages,
@@ -102,7 +103,7 @@ macro_rules! tool {
     };
 }
 
-pub const TOOLS: [Info; 38] = [
+pub const TOOLS: [Info; 39] = [
     tool!(
         View,
         "view",
@@ -292,6 +293,16 @@ pub const TOOLS: [Info; 38] = [
         "Make a PDF from a .docx document",
         ".docx belgesinden PDF oluştur",
         "docx word doc"
+    ),
+    tool!(
+        ExcelToPdf,
+        "excel-to-pdf",
+        Convert,
+        "Excel to PDF",
+        "Excel'den PDF",
+        "Make a PDF from an .xlsx workbook",
+        ".xlsx çalışma kitabından PDF oluştur",
+        "xlsx xlsm spreadsheet sheet table tablo hesap çizelge"
     ),
     tool!(
         PptToPdf,
@@ -524,11 +535,11 @@ pub fn matches(info: &Info, query: &str) -> bool {
 mod tests {
     use super::*;
     #[test]
-    fn catalog_has_38_unique_tools() {
+    fn catalog_has_39_unique_tools() {
         let mut ids: Vec<&str> = TOOLS.iter().map(|t| t.id).collect();
         ids.sort();
         ids.dedup();
-        assert_eq!(ids.len(), 38);
+        assert_eq!(ids.len(), 39);
         assert_eq!(
             TOOLS
                 .iter()
@@ -541,7 +552,7 @@ mod tests {
                 .iter()
                 .filter(|t| t.category == Category::Convert)
                 .count(),
-            8
+            9
         );
         assert_eq!(
             TOOLS
@@ -570,6 +581,7 @@ mod tests {
         assert!(matches(info(Tool::Compress), "sıkıştır"));
         assert!(matches(info(Tool::Compress), "SIKISTIR"));
         assert!(matches(info(Tool::Protect), "şifre"));
+        assert!(matches(info(Tool::ExcelToPdf), "excel tablo"));
         assert!(!matches(info(Tool::Merge), "ocr"));
     }
 }

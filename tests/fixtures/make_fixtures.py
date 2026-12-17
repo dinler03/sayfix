@@ -430,6 +430,81 @@ def slides():
     })
 
 
+BUDGET_TR = {
+    "title": "Okul kermesi bütçesi", "heads": ["Kalem", "Tarih", "Tutar", "Pay"], "total": "Toplam",
+    "items": ["Masa kirası", "Kek ve börek satışı", "El işi satışı", "Afiş baskısı"],
+    "note": "Kalan tutar kütüphaneye yeni kitaplar ve bir okuma köşesi için ayrılacak.",
+    "days": ["Saat", "Pazartesi", "Salı", "Çarşamba", "Perşembe"],
+    "plan": [["09.00", "Hazırlık", "Afiş", "Kek", "Masa düzeni"], ["13.00", "Toplantı", "Duyuru", "Börek", "Açılış"]],
+    "hidden": "Gizli sayfa", "sheets": ["Bütçe", "Plan", "Notlar"],
+    "date": "dd\\.mm\\.yyyy", "money": "#,##0.00\\ &quot;₺&quot;;[Red]\\-#,##0.00\\ &quot;₺&quot;", "paper": 9,
+}
+BUDGET_EN = {
+    "title": "School fair budget", "heads": ["Item", "Date", "Amount", "Share"], "total": "Total",
+    "items": ["Table rental", "Cake and pie sales", "Craft sales", "Poster printing"],
+    "note": "The remaining money will pay for new library books and a reading corner.",
+    "days": ["Time", "Monday", "Tuesday", "Wednesday", "Thursday"],
+    "plan": [["9:00", "Setup", "Posters", "Cakes", "Table layout"], ["13:00", "Meeting", "Flyers", "Pies", "Opening"]],
+    "hidden": "Hidden sheet", "sheets": ["Budget", "Plan", "Notes"],
+    "date": "m/d/yyyy", "money": "&quot;$&quot;#,##0.00;[Red]\\-&quot;$&quot;#,##0.00", "paper": 1,
+}
+
+
+def budget(words):
+    names = f'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="{OFFICE}"'
+
+    def cell(ref, value, style=0):
+        if isinstance(value, str):
+            return f'<c r="{ref}" s="{style}" t="inlineStr"><is><t>{value}</t></is></c>'
+        return f'<c r="{ref}" s="{style}">' + ("" if value is None else f"<v>{value}</v>") + "</c>"
+
+    def row(number, values, styles, height=""):
+        return f'<row r="{number}"{height}>' + "".join(cell(f"{c}{number}", v, s) for c, v, s in zip("ABCDE", values, styles)) + "</row>"
+
+    # Style numbers: 1 title, 2 head, 3 text, 4 date, 5 money, 6 percent, 7 total text, 8 total money, 9 note
+    side = "".join(f'<{s} style="thin"><color rgb="FFB7BDC9"/></{s}>' for s in ("left", "right", "top", "bottom"))
+    styles = (f'<styleSheet {names}><numFmts count="2"><numFmt numFmtId="164" formatCode="' + words["date"] + '"/>'
+              '<numFmt numFmtId="165" formatCode="' + words["money"] + '"/></numFmts>'
+              '<fonts count="4"><font><sz val="11"/></font><font><b/><sz val="18"/><color rgb="FF2F6F5E"/></font>'
+              '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="11"/></font></fonts>'
+              '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+              '<fill><patternFill patternType="solid"><fgColor rgb="FF2F6F5E"/></patternFill></fill>'
+              '<fill><patternFill patternType="solid"><fgColor rgb="FFF2E3B3"/></patternFill></fill></fills>'
+              f'<borders count="2"><border/><border>{side}</border></borders><cellXfs count="10"><xf/>'
+              '<xf fontId="1"><alignment horizontal="center" vertical="center"/></xf>'
+              '<xf fontId="2" fillId="2" borderId="1"><alignment horizontal="center"/></xf><xf borderId="1"/>'
+              '<xf numFmtId="164" borderId="1"/><xf numFmtId="165" borderId="1"/><xf numFmtId="9" borderId="1"/>'
+              '<xf fontId="3" fillId="3" borderId="1"/><xf numFmtId="165" fontId="3" fillId="3" borderId="1"/>'
+              '<xf><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>')
+    items = zip(words["items"], [46113, 46114, 46114, 46108], [-1250, 4380.5, 2915.25, -420], [1, 0.6, 0.4, 1])
+    rows = row(1, [words["title"], None, None, None], [1] * 4, ' ht="30" customHeight="1"')
+    rows += row(3, words["heads"], [2] * 4)
+    for number, (name, day, amount, share) in enumerate(items, 4):
+        rows += row(number, [name, day, amount, share], [3, 4, 5, 6])
+    total = '<c r="C8" s="8"><f>SUM(C4:C7)</f><v>5625.75</v></c>'
+    rows += f'<row r="8">{cell("A8", words["total"], 7)}{cell("B8", None, 7)}{total}{cell("D8", None, 7)}</row>'
+    rows += row(10, [words["note"]], [9])
+    first = (f'<worksheet {names}><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="26" customWidth="1"/>'
+             f'<col min="2" max="3" width="15" customWidth="1"/><col min="4" max="4" width="9" customWidth="1"/></cols><sheetData>{rows}</sheetData>'
+             '<mergeCells count="2"><mergeCell ref="A1:D1"/><mergeCell ref="A10:D11"/></mergeCells><pageSetup paperSize="' + str(words["paper"]) + '" orientation="portrait"/></worksheet>')
+    second = row(1, words["days"], [2] * 5) + row(2, words["plan"][0], [3] * 5) + row(3, words["plan"][1], [3] * 5)
+    hidden = row(1, [words["hidden"]], [0])
+
+    def sheet(data):
+        return f'<worksheet {names}><sheetData>{data}</sheetData></worksheet>'
+
+    return package({
+        "[Content_Types].xml": content_types(xl__workbook="spreadsheetml.sheet.main", xl__styles="spreadsheetml.styles", **{f"xl__worksheets__sheet{i}": "spreadsheetml.worksheet" for i in (1, 2, 3)}),
+        "_rels/.rels": rels(("officeDocument", "xl/workbook.xml")),
+        "xl/workbook.xml": f'<workbook {names}><sheets><sheet name="{words["sheets"][0]}" sheetId="1" r:id="rId1"/><sheet name="{words["sheets"][1]}" sheetId="2" r:id="rId2"/><sheet name="{words["sheets"][2]}" sheetId="3" state="hidden" r:id="rId3"/></sheets></workbook>',
+        "xl/_rels/workbook.xml.rels": rels(*(("worksheet", f"worksheets/sheet{i}.xml") for i in (1, 2, 3)), ("styles", "styles.xml")),
+        "xl/styles.xml": styles,
+        "xl/worksheets/sheet1.xml": first,
+        "xl/worksheets/sheet2.xml": sheet(second),
+        "xl/worksheets/sheet3.xml": sheet(hidden),
+    })
+
+
 def main():
     pdf, root, _ = report()
     files = {
@@ -441,6 +516,8 @@ def main():
         "fillable-form.pdf": fillable_form(),
         "letter.docx": letter(),
         "slides.pptx": slides(),
+        "budget.xlsx": budget(BUDGET_TR),
+        "budget-en.xlsx": budget(BUDGET_EN),
     }
     with tempfile.TemporaryDirectory() as folder:
         folder = pathlib.Path(folder)

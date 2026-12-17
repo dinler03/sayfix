@@ -6,5 +6,6 @@
 *.der binary
 *.docx binary
 *.pptx binary
+*.xlsx binary
 *.png binary
 *.ttf binary

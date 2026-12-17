@@ -6,6 +6,12 @@ Sayfix'in her sürümündeki önemli değişiklikler. Biçim [Keep a Changelog](
 
 ## [Yayımlanmadı]
 
+## [0.1.1] - 2026-12-17
+
+### Eklendi
+
+- Excel'den PDF: `.xlsx` çalışma kitaplarını sayı biçimleri, renkleri, kenarlıkları ve birleşik hücreleriyle çevirir.
+
 ## [0.1.0] - 2026-12-17
 
 İlk sürüm.
@@ -25,5 +31,6 @@ Sayfix'in her sürümündeki önemli değişiklikler. Biçim [Keep a Changelog](
 - Windows sürümü henüz çalıştırılarak denenmedi.
 - Diğer sınırlar [README](README.tr.md#bilinen-sınırlar) dosyasındadır.
 
-[Yayımlanmadı]: https://github.com/dinler03/sayfix/compare/v0.1.0...HEAD
+[Yayımlanmadı]: https://github.com/dinler03/sayfix/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/dinler03/sayfix/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/dinler03/sayfix/releases/tag/v0.1.0

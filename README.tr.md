@@ -7,7 +7,7 @@
 
 **Bilgisayarında gizli kalan PDF araçları.** Sayfix, Windows ve Linux için bir masaüstü PDF uygulamasıdır. Tek dosyadır, tamamen çevrimdışı çalışır, Türkçe ve İngilizce arayüzü vardır.
 
-![Beş kategoride 38 aracı gösteren Sayfix ana ekranı](docs/screenshots/tr/home-light.png)
+![Beş kategoride 39 aracı gösteren Sayfix ana ekranı](docs/screenshots/tr/home-light.png)
 
 ## Ekran görüntüleri
 
@@ -15,6 +15,7 @@
 |---|---|
 | ![Ana ekran, koyu tema](docs/screenshots/tr/home-dark.png)<br>Ana ekran, koyu tema | ![PDF görüntüleyici](docs/screenshots/tr/viewer.png)<br>PDF görüntüleyici |
 | ![PDF Birleştir](docs/screenshots/tr/merge.png)<br>PDF Birleştir | ![PDF Sıkıştır sonucu](docs/screenshots/tr/compress.png)<br>PDF Sıkıştır sonucu |
+| ![Excel'den PDF](docs/screenshots/tr/excel-to-pdf.png)<br>Excel'den PDF | ![Excel dosyasından oluşan PDF](docs/screenshots/tr/excel-result.png)<br>Excel dosyasından oluşan PDF |
 | ![PDF Düzenle](docs/screenshots/tr/edit.png)<br>PDF Düzenle | ![Doldurulabilir Form](docs/screenshots/tr/make-fillable.png)<br>Alanları algılanmış doldurulabilir form |
 | ![Fatura](docs/screenshots/tr/invoice.png)<br>Fatura | ![Ayarlar](docs/screenshots/tr/settings.png)<br>Ayarlar |
 
@@ -25,12 +26,12 @@
 - Parolalar diske veya günlüklere yazılmaz.
 - Çıktı geçmişi yalnızca dosyanın konumunu, boyutunu, aracı ve zamanı tutar. En fazla 50 kayıt saklanır; Ayarlar'dan kapatabilir veya silebilirsin.
 
-## Araçlar (38)
+## Araçlar (39)
 
 | Kategori | Araçlar |
 |---|---|
 | Düzenleme (14) | PDF Görüntüle, PDF Birleştir, PDF Böl, PDF Düzenle, Doldurulabilir Form, PDF İmzala, Filigran, Sayfa Sil, Sayfa Numarası, Sayfa Sırala, Sayfa Döndür, Sayfa Ayıkla, Kırp, Üst/Alt Bilgi |
-| Dönüştürme (8) | PDF Oluştur, Görselden PDF, PDF'den Görsel, PDF'den Word, Word'den PDF, PowerPoint'ten PDF, Metin Çıkar / OCR, Görsel Çıkar |
+| Dönüştürme (9) | PDF Oluştur, Görselden PDF, PDF'den Görsel, PDF'den Word, Word'den PDF, Excel'den PDF, PowerPoint'ten PDF, Metin Çıkar / OCR, Görsel Çıkar |
 | İyileştirme (6) | PDF Sıkıştır, PDF Düzleştir, PDF Onar, PDF Karşılaştır, Boş Sayfa Sil, Toplu İşlem |
 | Güvenlik (7) | İmza Doğrula, Parola Koy, Parola Kaldır, Belge Bilgisi, Gizli Bilgileri Sil, Yorumları Sil, Temizle |
 | Oluşturma (3) | Fatura, Makbuz, Teklif |
@@ -45,6 +46,13 @@ Kabul ölçütleriyle birlikte tüm özellik listesi [docs/FEATURES.tr.md](docs/
 ## Bilinen sınırlar
 
 - **Word → PDF:** Metin, satır sonu, sekme, tablo (hücre metni ve çizgileri), sayfa sonu, kalın yazı, yazı boyutu, renk ve hizalama korunur. Özgün yazı tipleri (yerine Noto Sans kullanılır), italik, görseller, üst/alt bilgiler ve dipnotlar korunmaz.
+- **Excel → PDF:**
+  - Korunanlar: sayı ve tarih biçimleriyle hücre değerleri, sütun genişlikleri ve satır yükseklikleri (metin sığmıyorsa büyütülür), birleşik hücreler, dolgular, kenarlıklar, kalın yazı, yazı boyutu, renk, hizalama, yazdırma alanı ve sayfa sonları.
+  - Korunmayanlar: özgün yazı tipleri (yerine Noto Sans kullanılır), italik, grafikler, resimler, koşullu biçimlendirme, tablo stilleri, yorumlar, üst/alt bilgiler ve her sayfada yinelenen başlık satırları.
+  - Tek hücredeki çok uzun metin, Excel'in en büyük satır yüksekliğinde kesilir.
+  - Makrolu kitaplar (.xlsm) da açılır, ama makrolar hiç çalışmaz.
+  - Formüller hesaplanmaz, son kaydedilen sonuç gösterilir. Eski .xls dosyaları ve açılış parolası olan kitaplar okunamaz.
+  - Ondalık ayırıcı ve ay adları arayüz dilini izler.
 - **PowerPoint → PDF:** Sayfalar slaydın kendi en-boy oranını kullanır. Metin, şekil, resim (PNG/JPEG/GIF/BMP), tablo, düz arka plan ve şablon süsleri çizilir. Tema yazı tipleri, geçişli dolgular, döndürme, grafikler, SmartArt, EMF/WMF resimler, notlar ve animasyonlar aktarılmaz.
 - **PDF → Word:** Yalnızca metin aktarılır (her satır bir paragraf, sayfa sonları korunur). Yerleşim ve görseller aktarılmaz.
 - **Mevcut metni düzenleme:** Seçilen satır arka plan rengindeki bir kutuyla örtülür ve yeni metin üstüne yazılır. Eski metin dosyada gizli kalır, bu yüzden metin araması onu hâlâ bulabilir. Metni kalıcı olarak silmek için Sansürle'yi kullan.
