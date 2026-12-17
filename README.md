@@ -76,7 +76,7 @@ These links always point to the latest version. There is one file per platform:
 - [`sayfix-windows-x64.exe`](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe): needs no installation. The file is not digitally signed, so Windows may show a warning.
 - [`SHA256SUMS.txt`](https://github.com/dinler03/sayfix/releases/latest/download/SHA256SUMS.txt): checksums of both files.
 
-Older versions are on the [Releases](https://github.com/dinler03/sayfix/releases) page, and the changes are in [CHANGELOG.md](CHANGELOG.md).
+The changes in each version are in [CHANGELOG.md](CHANGELOG.md).
 
 The PDFium library and the OCR models are embedded in the file. They are unpacked to the user's cache folder (`~/.cache/sayfix` or `%LOCALAPPDATA%\Sayfix`) when they are first needed. The SHA-256 sum of PDFium is checked before every load.
 

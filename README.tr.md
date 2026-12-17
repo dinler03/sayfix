@@ -76,7 +76,7 @@ Bu bağlantılar her zaman son sürümü indirir. Her platform için tek bir dos
 - [`sayfix-windows-x64.exe`](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe): Kurulum gerekmez. Dosya dijital imzalı olmadığı için Windows uyarı gösterebilir.
 - [`SHA256SUMS.txt`](https://github.com/dinler03/sayfix/releases/latest/download/SHA256SUMS.txt): İki dosyanın doğrulama özetleri.
 
-Eski sürümler [Releases](https://github.com/dinler03/sayfix/releases) sayfasında, değişiklikler [CHANGELOG.tr.md](CHANGELOG.tr.md) dosyasındadır.
+Her sürümdeki değişiklikler [CHANGELOG.tr.md](CHANGELOG.tr.md) dosyasındadır.
 
 PDFium kitaplığı ve OCR modelleri dosyanın içine gömülüdür. İlk gerektiklerinde kullanıcının önbellek klasörüne (`~/.cache/sayfix` veya `%LOCALAPPDATA%\Sayfix`) açılırlar. PDFium'un SHA-256 özeti her yüklemeden önce denetlenir.
 
