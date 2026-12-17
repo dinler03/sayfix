@@ -114,7 +114,7 @@ These environment variables open a screen and save a screenshot without manual s
 
 | Variable | Effect |
 |---|---|
-| `SAYFIX_SCREEN` | Opens a tool by id, or `settings`, `history`, `licenses`, `notices`, `viewer`. |
+| `SAYFIX_SCREEN` | Opens a tool by id, or `settings`, `about`, `history`, `licenses`, `notices`, `viewer`. |
 | `SAYFIX_SHOT` | Saves a PNG to this path, then closes the application. |
 | `SAYFIX_SHOT_FRAMES` | Number of frames to wait before the screenshot (default 60). |
 | `SAYFIX_AUTORUN` | `run` starts the tool once the file is loaded, `preview` shows its preview. These apply only together with `SAYFIX_SHOT`. |

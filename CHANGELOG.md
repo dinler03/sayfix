@@ -6,6 +6,12 @@ Notable changes in each version of Sayfix. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-17
+
+### Added
+
+- About button in the top bar: version, license and the address of the project page, with a button that opens it in the browser. Settings show the same. Sayfix itself still makes no connection.
+
 ## [0.1.1] - 2026-12-17
 
 ### Added

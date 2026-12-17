@@ -9,6 +9,7 @@ use eframe::egui::{self, RichText};
 const GPL: &str = include_str!("../../LICENSE");
 const NOTICES: &str = include_str!("../../THIRD_PARTY_NOTICES.txt");
 pub const COPYRIGHT: &str = "Copyright (C) 2026 dinler03";
+const PROJECT_URL: &str = "https://github.com/dinler03/sayfix";
 /// Longest line in characters; longer ones are wrapped so every row has the
 /// same height and only the visible rows are laid out.
 const COLUMNS: usize = 96;
@@ -19,9 +20,28 @@ pub struct LicenseView {
     lines: Option<(usize, Vec<String>)>,
 }
 
-/// Short notice for the settings screen: copyright, license, no warranty.
+/// Dialog behind the About button of the top bar.
+pub fn about(app: &mut App, ctx: &egui::Context) {
+    if !app.about {
+        return;
+    }
+    let modal = egui::Modal::new(egui::Id::unique("about")).show(ctx, |ui| {
+        ui.set_width(340.0);
+        summary(app, ui);
+        ui.add_space(6.0);
+        let width = ui.available_width();
+        if theme::ghost(ui, t("Close", "Kapat"), width, 40.0).clicked() {
+            ui.close();
+        }
+    });
+    // "Show licenses" leaves the dialog for the license screen.
+    app.about = app.about && !modal.should_close();
+}
+
+/// Version, copyright, license, no warranty and the project page; shown in the
+/// settings and in the About dialog.
 pub fn summary(app: &mut App, ui: &mut egui::Ui) {
-    ui.label(theme::b(t("License", "Lisans")));
+    ui.label(theme::h(t("About", "Hakkında"), 22.0));
     ui.label(format!("Sayfix {}", env!("CARGO_PKG_VERSION")));
     ui.label(COPYRIGHT);
     ui.label(t(
@@ -32,7 +52,41 @@ pub fn summary(app: &mut App, ui: &mut egui::Ui) {
     let width = ui.available_width();
     if theme::ghost(ui, t("Show licenses", "Lisansları göster"), width, 40.0).clicked() {
         app.screen = Screen::Licenses;
+        app.about = false;
     }
+    ui.add_space(6.0);
+    ui.label(t(
+        "Source code and new versions:",
+        "Kaynak kod ve yeni sürümler:",
+    ));
+    ui.label(theme::b(PROJECT_URL.trim_start_matches("https://")));
+    if theme::ghost(
+        ui,
+        t("Open project page", "Proje sayfasını aç"),
+        width,
+        40.0,
+    )
+    .clicked()
+        && open_project_page().is_err()
+    {
+        app.error = Some(t("The browser could not be opened.", "Tarayıcı açılamadı.").into());
+    }
+}
+
+/// Opens the project page in the default browser, only when the user asks for
+/// it. Sayfix itself makes no connection.
+fn open_project_page() -> std::io::Result<()> {
+    // Full path on Windows: a planted explorer.exe next to sayfix.exe must not run.
+    let program = if cfg!(windows) {
+        let root = std::env::var_os("SystemRoot").unwrap_or_else(|| "C:\\Windows".into());
+        std::path::PathBuf::from(root).join("explorer.exe")
+    } else {
+        "xdg-open".into()
+    };
+    std::process::Command::new(program)
+        .arg(PROJECT_URL)
+        .spawn()
+        .map(drop)
 }
 
 pub fn show(app: &mut App, ui: &mut egui::Ui) {

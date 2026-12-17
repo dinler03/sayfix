@@ -6,6 +6,12 @@ Sayfix'in her sürümündeki önemli değişiklikler. Biçim [Keep a Changelog](
 
 ## [Yayımlanmadı]
 
+## [0.1.2] - 2026-12-17
+
+### Eklendi
+
+- Üst çubukta Hakkında düğmesi: sürüm, lisans ve proje sayfasının adresi ile onu tarayıcıda açan düğme. Aynı bilgiler Ayarlar'da da görünür. Sayfix'in kendisi yine hiçbir bağlantı kurmaz.
+
 ## [0.1.1] - 2026-12-17
 
 ### Eklendi

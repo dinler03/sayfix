@@ -103,6 +103,7 @@ pub struct App {
     pub icons: theme::Icons,
     pub home_tab: usize,
     pub licenses: crate::licenses::LicenseView,
+    pub about: bool,
 }
 
 impl App {
@@ -144,12 +145,14 @@ impl App {
             editor: crate::editor::Editor::default(),
             applied_theme: None,
             licenses: Default::default(),
+            about: false,
             icons: theme::Icons::default(),
             home_tab: 0,
         };
         if let Ok(screen) = std::env::var("SAYFIX_SCREEN") {
             match screen.as_str() {
                 "settings" => app.screen = Screen::Settings,
+                "about" => app.about = true,
                 "history" => app.screen = Screen::History,
                 "licenses" => app.screen = Screen::Licenses,
                 "notices" => {
@@ -405,7 +408,7 @@ impl App {
                 cmd && i.key_pressed(Key::Comma),
             )
         });
-        if self.password.is_some() || self.overwrite.is_some() {
+        if self.password.is_some() || self.overwrite.is_some() || self.about {
             return;
         }
         if open {
@@ -502,6 +505,7 @@ impl App {
     // ------------------------------------------------------------------ dialogs
 
     fn dialogs(&mut self, ctx: &egui::Context) {
+        crate::licenses::about(self, ctx);
         if let Some(dialog) = &mut self.password {
             let mut submit = false;
             let mut cancel = false;
@@ -661,6 +665,8 @@ impl App {
 
     fn top_bar(&mut self, ui: &mut egui::Ui) {
         let p = theme::palette(ui);
+        // The About button is a plain "?" where its text would not fit.
+        let narrow = ui.available_width() < 820.0;
         ui.horizontal(|ui| {
             ui.set_min_height(42.0);
             ui.spacing_mut().item_spacing.x = 10.0;
@@ -704,9 +710,19 @@ impl App {
                 }
             } else {
                 ui.add_space(12.0);
-                self.search_pill(ui, p);
+                self.search_pill(ui, p, narrow);
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                let about = t("About", "Hakkında");
+                let clicked = if narrow {
+                    theme::icon_button(ui, "?", about).clicked()
+                } else {
+                    ui.add(egui::Button::new(theme::b(about)).min_size(Vec2::new(0.0, 40.0)))
+                        .clicked()
+                };
+                if clicked {
+                    self.about = true;
+                }
                 let lang = if is_tr() { "TR" } else { "EN" };
                 if ui
                     .add(egui::Button::new(theme::b(lang)).min_size(Vec2::new(44.0, 40.0)))
@@ -743,8 +759,8 @@ impl App {
         });
     }
 
-    fn search_pill(&mut self, ui: &mut egui::Ui, p: theme::Palette) {
-        let width = (ui.available_width() - 240.0).clamp(240.0, 520.0);
+    fn search_pill(&mut self, ui: &mut egui::Ui, p: theme::Palette, narrow: bool) {
+        let width = (ui.available_width() - if narrow { 290.0 } else { 350.0 }).clamp(180.0, 520.0);
         let id = egui::Id::unique("tool-search");
         let focused = ui.memory(|m| m.has_focus(id));
         let frame = egui::Frame::new()

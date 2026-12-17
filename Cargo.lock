@@ -3493,7 +3493,7 @@ dependencies = [
 
 [[package]]
 name = "sayfix"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "dirs",
  "eframe",
@@ -3512,7 +3512,7 @@ dependencies = [
 
 [[package]]
 name = "sayfix-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "cms",
  "der 0.7.10",

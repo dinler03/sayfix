@@ -114,7 +114,7 @@ Bu ortam değişkenleri bir ekranı açar ve elle işlem yapmadan ekran görünt
 
 | Değişken | Etkisi |
 |---|---|
-| `SAYFIX_SCREEN` | Kimliği verilen aracı veya `settings`, `history`, `licenses`, `notices`, `viewer` ekranını açar. |
+| `SAYFIX_SCREEN` | Kimliği verilen aracı veya `settings`, `about`, `history`, `licenses`, `notices`, `viewer` ekranını açar. |
 | `SAYFIX_SHOT` | Bu yola bir PNG kaydeder, sonra uygulamayı kapatır. |
 | `SAYFIX_SHOT_FRAMES` | Ekran görüntüsünden önce beklenecek kare sayısı (varsayılan 60). |
 | `SAYFIX_AUTORUN` | `run` dosya yüklenince aracı başlatır, `preview` önizlemesini gösterir. Yalnızca `SAYFIX_SHOT` ile birlikte çalışır. |
