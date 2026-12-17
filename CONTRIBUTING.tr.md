@@ -38,6 +38,7 @@ Ağ yalnızca derleme sırasında kullanılır. Uygulamanın kendisi hiçbir zam
 | `assets/fonts/` | Gömülü yazı tipleri ve lisansları. |
 | `design/icons/` | `design/make_icons.py` ile üretilen SVG ikonlar. Uygulamanın içine derlenir. |
 | `docs/FEATURES.md`, `docs/FEATURES.tr.md` | Seçenekleri, sınır durumları ve kabul ölçütleriyle özellik tablosu (İngilizce ve Türkçe). |
+| `docs/buttons/` | README dosyalarındaki indirme butonları; `design/make_buttons.py` ile üretilir. |
 | `licenses/upstream/` | Yayımlanan paketlerin içermediği lisans metinleri. |
 | `scripts/` | PDFium indirme, sürüm derleme, lisans listesi. |
 | `tests/fixtures/` | Testlerin kullandığı örnek belgeler; aynı klasördeki `make_fixtures.py` ile üretilir. |

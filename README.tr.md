@@ -2,12 +2,14 @@
 
 # Sayfix
 
-[![Lisans: GPL-3.0-or-later](https://img.shields.io/badge/lisans-GPL--3.0--or--later-blue)](LICENSE)
-[![Derleme ve test](https://github.com/dinler03/sayfix/actions/workflows/build.yml/badge.svg)](https://github.com/dinler03/sayfix/actions/workflows/build.yml)
+<p>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-GPL--3.0--or--later-blue" alt="Lisans: GPL-3.0-or-later" align="middle"></a>
+  <a href="https://github.com/dinler03/sayfix/actions/workflows/build.yml"><img src="https://github.com/dinler03/sayfix/actions/workflows/build.yml/badge.svg" alt="Derleme ve test" align="middle"></a>
+  <a href="https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe"><img src="docs/buttons/download-windows-tr.svg" alt="Windows için indir" height="40" align="middle"></a>
+  <a href="https://github.com/dinler03/sayfix/releases/latest/download/sayfix-linux-x64"><img src="docs/buttons/download-linux-tr.svg" alt="Linux için indir" height="40" align="middle"></a>
+</p>
 
 **Bilgisayarında gizli kalan PDF araçları.** Sayfix, Windows ve Linux için bir masaüstü PDF uygulamasıdır. Tek dosyadır, tamamen çevrimdışı çalışır, Türkçe ve İngilizce arayüzü vardır.
-
-**Son sürümü indir:** [Windows (.exe)](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe) · [Linux](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-linux-x64) · [Tüm dosyalar ve sürüm notları](https://github.com/dinler03/sayfix/releases/latest)
 
 ![Beş kategoride 39 aracı gösteren Sayfix ana ekranı](docs/screenshots/tr/home-light.png)
 

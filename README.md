@@ -2,12 +2,14 @@ English | [Türkçe](README.tr.md)
 
 # Sayfix
 
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
-[![Build and test](https://github.com/dinler03/sayfix/actions/workflows/build.yml/badge.svg)](https://github.com/dinler03/sayfix/actions/workflows/build.yml)
+<p>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL-3.0-or-later" align="middle"></a>
+  <a href="https://github.com/dinler03/sayfix/actions/workflows/build.yml"><img src="https://github.com/dinler03/sayfix/actions/workflows/build.yml/badge.svg" alt="Build and test" align="middle"></a>
+  <a href="https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe"><img src="docs/buttons/download-windows-en.svg" alt="Download for Windows" height="40" align="middle"></a>
+  <a href="https://github.com/dinler03/sayfix/releases/latest/download/sayfix-linux-x64"><img src="docs/buttons/download-linux-en.svg" alt="Download for Linux" height="40" align="middle"></a>
+</p>
 
 **PDF tools that stay private on your computer.** Sayfix is a desktop PDF application for Windows and Linux. It is a single file, works completely offline, and has an English and Turkish interface.
-
-**Download the latest version:** [Windows (.exe)](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe) · [Linux](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-linux-x64) · [All files and release notes](https://github.com/dinler03/sayfix/releases/latest)
 
 ![Sayfix home screen with the 39 tools in five categories](docs/screenshots/en/home-light.png)
 
