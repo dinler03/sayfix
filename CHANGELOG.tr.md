@@ -6,7 +6,7 @@ Sayfix'in her sürümündeki önemli değişiklikler. Biçim [Keep a Changelog](
 
 ## [Yayımlanmadı]
 
-## [0.1.0] - 2026-12-16
+## [0.1.0] - 2026-12-17
 
 İlk sürüm.
 

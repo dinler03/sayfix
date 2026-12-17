@@ -6,7 +6,7 @@ Notable changes in each version of Sayfix. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-16
+## [0.1.0] - 2026-12-17
 
 First version.
 
