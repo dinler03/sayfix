@@ -7,6 +7,8 @@
 
 **Bilgisayarında gizli kalan PDF araçları.** Sayfix, Windows ve Linux için bir masaüstü PDF uygulamasıdır. Tek dosyadır, tamamen çevrimdışı çalışır, Türkçe ve İngilizce arayüzü vardır.
 
+**Son sürümü indir:** [Windows (.exe)](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe) · [Linux](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-linux-x64) · [Tüm dosyalar ve sürüm notları](https://github.com/dinler03/sayfix/releases/latest)
+
 ![Beş kategoride 39 aracı gösteren Sayfix ana ekranı](docs/screenshots/tr/home-light.png)
 
 ## Ekran görüntüleri
@@ -67,10 +69,13 @@ Kabul ölçütleriyle birlikte tüm özellik listesi [docs/FEATURES.tr.md](docs/
 
 ## İndirme
 
-Yayımlanan sürümler [Releases](https://github.com/dinler03/sayfix/releases) sayfasında görünür. Bir sürüm yayımlanana kadar aşağıda anlatıldığı gibi kaynaktan derle. Her platform için tek bir dosya vardır:
+Bu bağlantılar her zaman son sürümü indirir. Her platform için tek bir dosya vardır:
 
-- `sayfix-linux-x64`: Yalnızca her masaüstü Linux'ta bulunan glibc ve libgcc_s gerekir. X11 ve Wayland desteklenir. Çalıştırılabilir yapıp aç: `chmod +x sayfix-linux-x64 && ./sayfix-linux-x64`.
-- `sayfix-windows-x64.exe`: Kurulum gerekmez.
+- [`sayfix-linux-x64`](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-linux-x64): glibc 2.35 veya yenisini ister (örneğin Ubuntu 22.04). Bunun dışında yalnızca her masaüstü Linux'ta bulunan libgcc_s gerekir. X11 ve Wayland desteklenir. Çalıştırılabilir yapıp aç: `chmod +x sayfix-linux-x64 && ./sayfix-linux-x64`.
+- [`sayfix-windows-x64.exe`](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe): Kurulum gerekmez. Dosya dijital imzalı olmadığı için Windows uyarı gösterebilir.
+- [`SHA256SUMS.txt`](https://github.com/dinler03/sayfix/releases/latest/download/SHA256SUMS.txt): İki dosyanın doğrulama özetleri.
+
+Eski sürümler [Releases](https://github.com/dinler03/sayfix/releases) sayfasında, değişiklikler [CHANGELOG.tr.md](CHANGELOG.tr.md) dosyasındadır.
 
 PDFium kitaplığı ve OCR modelleri dosyanın içine gömülüdür. İlk gerektiklerinde kullanıcının önbellek klasörüne (`~/.cache/sayfix` veya `%LOCALAPPDATA%\Sayfix`) açılırlar. PDFium'un SHA-256 özeti her yüklemeden önce denetlenir.
 

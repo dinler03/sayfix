@@ -7,6 +7,8 @@ English | [Türkçe](README.tr.md)
 
 **PDF tools that stay private on your computer.** Sayfix is a desktop PDF application for Windows and Linux. It is a single file, works completely offline, and has an English and Turkish interface.
 
+**Download the latest version:** [Windows (.exe)](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe) · [Linux](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-linux-x64) · [All files and release notes](https://github.com/dinler03/sayfix/releases/latest)
+
 ![Sayfix home screen with the 39 tools in five categories](docs/screenshots/en/home-light.png)
 
 ## Screenshots
@@ -67,10 +69,13 @@ The full feature list with acceptance criteria is in [docs/FEATURES.md](docs/FEA
 
 ## Download
 
-Published versions appear on the [Releases](https://github.com/dinler03/sayfix/releases) page. Until a version is published, build from source as described below. There is one file per platform:
+These links always point to the latest version. There is one file per platform:
 
-- `sayfix-linux-x64`: needs only glibc and libgcc_s, which every desktop Linux has. X11 and Wayland are supported. Make it executable and open it: `chmod +x sayfix-linux-x64 && ./sayfix-linux-x64`.
-- `sayfix-windows-x64.exe`: needs no installation.
+- [`sayfix-linux-x64`](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-linux-x64): needs glibc 2.35 or newer (for example Ubuntu 22.04). Apart from that it uses only libgcc_s, which every desktop Linux has. X11 and Wayland are supported. Make it executable and open it: `chmod +x sayfix-linux-x64 && ./sayfix-linux-x64`.
+- [`sayfix-windows-x64.exe`](https://github.com/dinler03/sayfix/releases/latest/download/sayfix-windows-x64.exe): needs no installation. The file is not digitally signed, so Windows may show a warning.
+- [`SHA256SUMS.txt`](https://github.com/dinler03/sayfix/releases/latest/download/SHA256SUMS.txt): checksums of both files.
+
+Older versions are on the [Releases](https://github.com/dinler03/sayfix/releases) page, and the changes are in [CHANGELOG.md](CHANGELOG.md).
 
 The PDFium library and the OCR models are embedded in the file. They are unpacked to the user's cache folder (`~/.cache/sayfix` or `%LOCALAPPDATA%\Sayfix`) when they are first needed. The SHA-256 sum of PDFium is checked before every load.
 
