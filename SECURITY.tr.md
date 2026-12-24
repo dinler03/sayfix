@@ -17,7 +17,7 @@ Lütfen bir açığı herkese açık bir issue içinde anlatma.
 
 İşe yarayan bilgiler:
 
-- Sayfix sürümü (`sayfix --version`) ve işletim sistemin
+- Sayfix sürümü (Hakkında düğmesi gösterir) ve işletim sistemin
 - sorunu gösteren adımlar ve bir saldırganın ne kazanabileceği
 - gerekiyorsa küçük bir örnek dosya. Dosyayı bildirim için oluştur, kişisel belge gönderme.
 

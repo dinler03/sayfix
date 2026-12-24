@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Sayfix itself is licensed under GPL-3.0-or-later (see `LICENSE`); the components below keep their own licenses. Their full license texts and copyright notices are in `THIRD_PARTY_NOTICES.txt`, which the application also shows under Settings > License.
+Sayfix itself is licensed under GPL-3.0-or-later (see `LICENSE`); the components below keep their own licenses. Their full license texts and copyright notices are in `THIRD_PARTY_NOTICES.txt`, which the application also shows under Settings > About > Show licenses.
 
 ## Bundled native components, fonts and data
 
@@ -17,7 +17,7 @@ Sayfix itself is licensed under GPL-3.0-or-later (see `LICENSE`); the components
 | egui default fonts: Ubuntu Light, Hack, Noto Emoji, emoji-icon-font | from epaint_default_fonts 0.38 | Ubuntu Font Licence 1.0, MIT/Bitstream Vera, SIL OFL 1.1, MIT | embedded (UI) |
 | Rust standard library | toolchain | MIT OR Apache-2.0, with third-party notices | statically linked |
 | MinGW-w64 runtime, winpthreads | toolchain | Public domain, MIT, BSD and others (`licenses/upstream/mingw-w64-COPYRIGHT.txt`) | statically linked in the MinGW Windows build |
-| GNU C++ runtime (libstdc++), libgcc | toolchain | GPL-3.0 with GCC Runtime Library Exception | statically linked in Linux/Windows builds (permitted by the exception) |
+| GNU C++ runtime (libstdc++), libgcc | toolchain | GPL-3.0 with GCC Runtime Library Exception | statically linked in the Linux build and the MinGW Windows build (permitted by the exception) |
 
 ## Rust crates
 

@@ -29,7 +29,7 @@ def deps_for(target):
 
 crates = deps_for("x86_64-unknown-linux-gnu") | deps_for("x86_64-pc-windows-msvc")
 out = ["# Third-party licenses", "",
-"Sayfix itself is licensed under GPL-3.0-or-later (see `LICENSE`); the components below keep their own licenses. Their full license texts and copyright notices are in `THIRD_PARTY_NOTICES.txt`, which the application also shows under Settings > License.", "",
+"Sayfix itself is licensed under GPL-3.0-or-later (see `LICENSE`); the components below keep their own licenses. Their full license texts and copyright notices are in `THIRD_PARTY_NOTICES.txt`, which the application also shows under Settings > About > Show licenses.", "",
 "## Bundled native components, fonts and data", "",
 "| Component | Version | License | Where |", "|---|---|---|---|",
 "| PDFium (bblanchon/pdfium-binaries) | chromium/8230 | BSD-3-Clause / Apache-2.0 (PDFium) with third-party notices in `vendor/pdfium/*/LICENSE` | embedded in the executable, unpacked to the user cache |",
@@ -43,7 +43,7 @@ out = ["# Third-party licenses", "",
 "| egui default fonts: Ubuntu Light, Hack, Noto Emoji, emoji-icon-font | from epaint_default_fonts 0.38 | Ubuntu Font Licence 1.0, MIT/Bitstream Vera, SIL OFL 1.1, MIT | embedded (UI) |",
 "| Rust standard library | toolchain | MIT OR Apache-2.0, with third-party notices | statically linked |",
 "| MinGW-w64 runtime, winpthreads | toolchain | Public domain, MIT, BSD and others (`licenses/upstream/mingw-w64-COPYRIGHT.txt`) | statically linked in the MinGW Windows build |",
-"| GNU C++ runtime (libstdc++), libgcc | toolchain | GPL-3.0 with GCC Runtime Library Exception | statically linked in Linux/Windows builds (permitted by the exception) |",
+"| GNU C++ runtime (libstdc++), libgcc | toolchain | GPL-3.0 with GCC Runtime Library Exception | statically linked in the Linux build and the MinGW Windows build (permitted by the exception) |",
 "", "## Rust crates", "",
 "Crates linked into the executable (build-only tools such as the downloader used by tesseract-rs at build time are not included). Where a crate offers several licenses (`A OR B`), Sayfix uses it under the permissive option (e.g. `self_cell`: Apache-2.0).", "",
 "| Crate | Version | License |", "|---|---|---|"]

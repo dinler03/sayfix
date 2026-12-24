@@ -17,7 +17,7 @@ Please do not describe a vulnerability in a public issue.
 
 Useful details:
 
-- the Sayfix version (`sayfix --version`) and your operating system
+- the Sayfix version (shown by the About button) and your operating system
 - the steps that show the problem, and what an attacker could gain
 - a small sample file, if one is needed. Create it for the report; do not send personal documents.
 

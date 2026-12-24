@@ -74,7 +74,7 @@ Treat every opened file as untrusted. Changes must keep these rules:
 - PDF JavaScript never runs, and links are never opened automatically.
 - Passwords are never written to settings, history or logs.
 - Output goes to a temporary file first and is then renamed (`output::write_atomic`). Input files are never overwritten, and an existing target needs the user's confirmation.
-- Office archives are read in memory only, within the limits in `core/src/office/package.rs`: 128 MB archive, 4000 entries, 16 MB per XML part, 512 MB unpacked in total and a compression ratio of 200:1.
+- Office archives are read in memory only, within the limits in `core/src/office/package.rs`: 128 MB archive, 4000 entries, 16 MB per XML part, 64 MB for any other part, 512 MB unpacked in total and a compression ratio of 200:1 for parts over 1 MB.
 - `unwrap`, `expect` and `panic!` are denied outside tests. Return an `Error` instead.
 
 ## Adding a tool
@@ -106,6 +106,8 @@ cargo deny check
 cargo audit --deny unsound --deny yanked
 ```
 
+`cargo deny` and `cargo audit` do not come with Rust; install them with `cargo install --locked cargo-deny cargo-audit`. On GitHub, CodeQL also scans the code, and Dependabot opens pull requests for weekly updates and security fixes.
+
 The two ignored advisories report unmaintained crates, not vulnerabilities. `deny.toml` gives the reasons.
 
 ### Checking the interface
@@ -118,6 +120,9 @@ These environment variables open a screen and save a screenshot without manual s
 | `SAYFIX_SHOT` | Saves a PNG to this path, then closes the application. |
 | `SAYFIX_SHOT_FRAMES` | Number of frames to wait before the screenshot (default 60). |
 | `SAYFIX_AUTORUN` | `run` starts the tool once the file is loaded, `preview` shows its preview. These apply only together with `SAYFIX_SHOT`. |
+| `SAYFIX_EDIT_MODE`, `SAYFIX_APPLY_AT` | `redact` starts Edit PDF in redaction mode; a frame number applies the editor's changes at that frame. Only together with `SAYFIX_SHOT`. |
+| `SAYFIX_OUT` | Writes the first output file to this path, if it does not exist yet. Only together with `SAYFIX_SHOT`. |
+| `SAYFIX_DRAG` | `x1,y1,x2,y2[,clicks]` drags the mouse (or clicks 2 or 3 times at the first point), then copies. Only together with `SAYFIX_SHOT`. |
 | `SAYFIX_CONFIG_DIR`, `SAYFIX_CACHE_DIR` | Use other settings and cache folders. |
 
 Use temporary folders so your own settings and file history stay out of the screenshot:
@@ -139,7 +144,7 @@ The results go to `dist/`, together with the license files.
 Pushing a `v*` tag makes CI build both executables and prepare a draft release with checksums. Publishing the draft is a manual step.
 
 - **Linux:** the C++ runtime is linked statically. The executable needs at least the glibc version of the build machine, so CI builds in an Ubuntu 22.04 container (glibc 2.35) and fails if the executable needs a newer version.
-- **Windows from Linux:** install `g++-mingw-w64-x86-64`. The script selects the POSIX thread model and adds the flags and links that Tesseract needs. No extra DLLs are required.
+- **Windows from Linux:** install `g++-mingw-w64-x86-64` and run `rustup target add x86_64-pc-windows-gnu`. The script selects the POSIX thread model and adds the flags and links that Tesseract needs. No extra DLLs are required.
 - **Windows on Windows:** CI builds with MSVC and a static C runtime.
 
 ## Dependencies and licenses
@@ -153,6 +158,7 @@ Pushing a `v*` tag makes CI build both executables and prepare a draft release w
 ## Pull requests
 
 - Keep each pull request to one topic, and describe what changes for the user.
+- A pull request can be merged into `main` only after the `linux` and `windows` jobs of the "Build and test" workflow have passed.
 - Add or update tests for changed behaviour.
 - List changes that users will notice under "Unreleased" in `CHANGELOG.md` and "Yayımlanmadı" in `CHANGELOG.tr.md`.
 - Do not report vulnerabilities in a public issue or pull request; follow [SECURITY.md](SECURITY.md).

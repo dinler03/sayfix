@@ -74,7 +74,7 @@ Açılan her dosyayı güvenilmez kabul et. Değişiklikler şu kuralları korum
 - PDF içindeki JavaScript hiç çalışmaz, bağlantılar kendiliğinden açılmaz.
 - Parolalar ayarlara, geçmişe veya günlüklere yazılmaz.
 - Çıktı önce geçici bir dosyaya yazılır, sonra yeniden adlandırılır (`output::write_atomic`). Girdi dosyalarının üzerine hiç yazılmaz, var olan bir hedef için kullanıcının onayı gerekir.
-- Ofis arşivleri yalnızca bellekte ve `core/src/office/package.rs` içindeki sınırlarla okunur: 128 MB arşiv, 4000 girdi, XML parçası başına 16 MB, toplam 512 MB açılmış boyut ve 200:1 sıkıştırma oranı.
+- Ofis arşivleri yalnızca bellekte ve `core/src/office/package.rs` içindeki sınırlarla okunur: 128 MB arşiv, 4000 girdi, XML parçası başına 16 MB, diğer parçalar için 64 MB, toplam 512 MB açılmış boyut ve 1 MB'tan büyük parçalarda 200:1 sıkıştırma oranı.
 - Testler dışında `unwrap`, `expect` ve `panic!` yasaktır. Bunun yerine `Error` döndür.
 
 ## Yeni araç ekleme
@@ -106,6 +106,8 @@ cargo deny check
 cargo audit --deny unsound --deny yanked
 ```
 
+`cargo deny` ve `cargo audit` Rust ile birlikte gelmez; `cargo install --locked cargo-deny cargo-audit` ile kurulur. GitHub'da ayrıca CodeQL kodu tarar; Dependabot haftalık güncellemeler ve güvenlik düzeltmeleri için pull request açar.
+
 Yok sayılan iki uyarı güvenlik açığı değil, bakımı bırakılmış paketlerdir. Gerekçeleri `deny.toml` dosyasındadır.
 
 ### Arayüzü denetleme
@@ -118,6 +120,9 @@ Bu ortam değişkenleri bir ekranı açar ve elle işlem yapmadan ekran görünt
 | `SAYFIX_SHOT` | Bu yola bir PNG kaydeder, sonra uygulamayı kapatır. |
 | `SAYFIX_SHOT_FRAMES` | Ekran görüntüsünden önce beklenecek kare sayısı (varsayılan 60). |
 | `SAYFIX_AUTORUN` | `run` dosya yüklenince aracı başlatır, `preview` önizlemesini gösterir. Yalnızca `SAYFIX_SHOT` ile birlikte çalışır. |
+| `SAYFIX_EDIT_MODE`, `SAYFIX_APPLY_AT` | `redact`, PDF Düzenle'yi sansürleme kipinde açar; bir kare numarası, düzenleyicideki değişiklikleri o karede uygular. Yalnızca `SAYFIX_SHOT` ile birlikte çalışır. |
+| `SAYFIX_OUT` | İlk çıktı dosyasını, dosya henüz yoksa bu yola yazar. Yalnızca `SAYFIX_SHOT` ile birlikte çalışır. |
+| `SAYFIX_DRAG` | `x1,y1,x2,y2[,tık]` fareyi sürükler (veya ilk noktaya 2 ya da 3 kez tıklar), sonra kopyalar. Yalnızca `SAYFIX_SHOT` ile birlikte çalışır. |
 | `SAYFIX_CONFIG_DIR`, `SAYFIX_CACHE_DIR` | Başka ayar ve önbellek klasörleri kullanır. |
 
 Kendi ayarların ve dosya geçmişin görüntüye girmesin diye geçici klasör kullan:
@@ -139,7 +144,7 @@ Sonuçlar lisans dosyalarıyla birlikte `dist/` klasörüne yazılır.
 `v*` etiketi gönderildiğinde CI iki programı da derler ve sağlama toplamlarıyla birlikte taslak bir sürüm hazırlar. Taslağı yayımlamak elle yapılan bir adımdır.
 
 - **Linux:** C++ çalışma zamanı statik bağlanır. Program, en az derlendiği bilgisayardaki glibc sürümünü ister; bu yüzden CI, Ubuntu 22.04 kapsayıcısında derler (glibc 2.35) ve program daha yeni bir sürüm isterse hata verir.
-- **Linux'ta Windows için:** `g++-mingw-w64-x86-64` paketini kur. Betik POSIX iş parçacığı modelini seçer, Tesseract için gereken bayrakları ve bağlantıları ekler. Ek DLL gerekmez.
+- **Linux'ta Windows için:** `g++-mingw-w64-x86-64` paketini kur ve `rustup target add x86_64-pc-windows-gnu` komutunu çalıştır. Betik POSIX iş parçacığı modelini seçer, Tesseract için gereken bayrakları ve bağlantıları ekler. Ek DLL gerekmez.
 - **Windows'ta:** CI, MSVC ve statik C çalışma zamanı ile derler.
 
 ## Bağımlılıklar ve lisanslar
@@ -153,6 +158,7 @@ Sonuçlar lisans dosyalarıyla birlikte `dist/` klasörüne yazılır.
 ## Pull request gönderme
 
 - Her pull request tek bir konuya odaklansın; kullanıcı için neyin değiştiğini anlat.
+- Bir pull request, ancak "Build and test" iş akışındaki `linux` ve `windows` işleri başarıyla bitince `main` dalına birleştirilebilir.
 - Değişen davranış için test ekle veya var olanı güncelle.
 - Kullanıcının fark edeceği değişiklikleri `CHANGELOG.md` içinde "Unreleased", `CHANGELOG.tr.md` içinde "Yayımlanmadı" başlığının altına yaz.
 - Güvenlik açıklarını herkese açık issue veya pull request ile bildirme; [SECURITY.tr.md](SECURITY.tr.md) dosyasını izle.
