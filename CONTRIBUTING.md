@@ -103,6 +103,7 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo deny check
+cargo audit --deny unsound --deny yanked
 ```
 
 The two ignored advisories report unmaintained crates, not vulnerabilities. `deny.toml` gives the reasons.

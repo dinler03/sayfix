@@ -120,7 +120,7 @@ cargo run -p sayfix                    # geliştirme sürümü
 - **Linux'ta Windows için:** Önce `sudo apt install g++-mingw-w64-x86-64` ile MinGW'yi kur.
 - **OCR'sız hızlı derleme:** `cargo build -p sayfix --no-default-features`
 - **Windows'ta (MSVC):** `RUSTFLAGS="-C target-feature=+crt-static" cargo build --release -p sayfix`. [CI iş akışı](.github/workflows/build.yml) aynı ayarları kullanır.
-- **Denetimler:** `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo deny check`
+- **Denetimler:** `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo deny check`, `cargo audit --deny unsound --deny yanked`
 
 ## Mimari
 
