@@ -103,6 +103,7 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo deny check
+cargo audit --deny unsound --deny yanked
 ```
 
 Yok sayılan iki uyarı güvenlik açığı değil, bakımı bırakılmış paketlerdir. Gerekçeleri `deny.toml` dosyasındadır.
