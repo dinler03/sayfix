@@ -21,8 +21,8 @@ pdfium-render = { version = "0.9.7", default-features = false, features = ["pdfi
 lopdf = { version = "0.48", default-features = false, features = ["chrono-clock"] }
 thiserror = "2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif", "tiff"] }
-sha2 = "0.10"
-miniz_oxide = "0.8"
+sha2 = { version = "0.11", features = ["oid"] }
+miniz_oxide = "0.9"
 flate2 = "1"
 zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
 roxmltree = "0.21"
@@ -38,13 +38,12 @@ rsa = { version = "0.10", default-features = false, features = ["std", "encoding
 p256 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
 p384 = { version = "0.14", default-features = false, features = ["ecdsa", "std"] }
 sha1 = { version = "0.11", features = ["oid"] }
-sha2-v11 = { package = "sha2", version = "0.11", features = ["oid"] }
-dirs = "6"
+dirs = "7"
 tesseract-rs = { version = "0.6.1", default-features = false, features = ["embed-tessdata"], optional = true }
 
 [build-dependencies]
-miniz_oxide = "0.8"
-sha2 = "0.10"
+miniz_oxide = "0.9"
+sha2 = "0.11"
 
 [dev-dependencies]
 pdfium-render = { version = "0.9.7", default-features = false, features = ["pdfium_latest", "image_latest", "thread_safe"] }

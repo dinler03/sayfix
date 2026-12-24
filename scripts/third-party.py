@@ -9,7 +9,7 @@ components, fonts and data.
 Texts come from the crate sources, vendor/pdfium (scripts/fetch-pdfium.sh) and
 licenses/upstream (texts that the published packages leave out). The script
 fails if a component has no license text."""
-import json, pathlib, re, subprocess, sys
+import html, json, pathlib, re, subprocess, sys
 
 def deps_for(target):
     meta = json.loads(subprocess.check_output(["cargo", "metadata", "--format-version", "1", "--filter-platform", target]))
@@ -32,7 +32,7 @@ out = ["# Third-party licenses", "",
 "Sayfix itself is licensed under GPL-3.0-or-later (see `LICENSE`); the components below keep their own licenses. Their full license texts and copyright notices are in `THIRD_PARTY_NOTICES.txt`, which the application also shows under Settings > License.", "",
 "## Bundled native components, fonts and data", "",
 "| Component | Version | License | Where |", "|---|---|---|---|",
-"| PDFium (bblanchon/pdfium-binaries) | chromium/8193 | BSD-3-Clause / Apache-2.0 (PDFium) with third-party notices in `vendor/pdfium/*/LICENSE` | embedded in the executable, unpacked to the user cache |",
+"| PDFium (bblanchon/pdfium-binaries) | chromium/8230 | BSD-3-Clause / Apache-2.0 (PDFium) with third-party notices in `vendor/pdfium/*/LICENSE` | embedded in the executable, unpacked to the user cache |",
 "| Tesseract OCR | 5.x via tesseract-rs 0.6.1 | Apache-2.0 | statically linked |",
 "| Leptonica | via tesseract-rs | BSD-2-Clause | statically linked |",
 "| tessdata_fast `eng`, `tur` | pinned by tesseract-rs | Apache-2.0 | embedded |",
@@ -93,12 +93,29 @@ parts += [(f"{name} {ver} ({lic})", repo or f"https://crates.io/crates/{name}", 
 
 FULL_TEXT = ("permission is hereby granted", "redistribution and use", "1. definitions", "permission to use, copy", "permission is granted", "free and unencumbered", "gcc runtime library exception")
 
+APACHE_TERMS = re.compile(r"TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION.*?END OF TERMS AND CONDITIONS", re.S)
+
+def html_to_text(page):
+    """Plain text of a license page; later copies of identical Apache-2.0 terms become a reference."""
+    page = re.sub(r"(?s)<(style|script|title)[^>]*>.*?</\1>", "", page)
+    page = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<li[^>]*>", "- ", page)))
+    seen = set()
+    def once(match):
+        key = " ".join(match.group().split())
+        if key in seen:
+            return "[Terms and conditions of the Apache License 2.0, identical to the text above.]"
+        seen.add(key)
+        return match.group()
+    return re.sub(r"\n\s*\n+", "\n\n", APACHE_TERMS.sub(once, page))
+
 def read(path):
     raw = path.read_bytes()
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
         text = raw.decode("latin-1")
+    if path.suffix.lower() == ".html":
+        text = html_to_text(text)
     return text.replace("\r\n", "\n").replace("\f", "\n").expandtabs(4).strip("\n")
 
 texts = {}  # normalized text -> (text, users)

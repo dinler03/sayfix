@@ -120,7 +120,7 @@ cargo run -p sayfix                    # development build
 - **Windows from Linux:** first install MinGW with `sudo apt install g++-mingw-w64-x86-64`.
 - **Quick build without OCR:** `cargo build -p sayfix --no-default-features`
 - **On Windows (MSVC):** `RUSTFLAGS="-C target-feature=+crt-static" cargo build --release -p sayfix`. [The CI workflow](.github/workflows/build.yml) uses the same settings.
-- **Checks:** `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo audit`, `cargo deny check`
+- **Checks:** `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo deny check`
 
 ## Architecture
 

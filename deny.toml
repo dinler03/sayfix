@@ -6,6 +6,8 @@ targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "x86_64-pc-wind
 all-features = true
 
 [advisories]
+yanked = "deny"
+unsound = "all"
 # Unmaintained (not vulnerable) crates reviewed and accepted (see CONTRIBUTING.md):
 # chrono (via lopdf) and ttf-parser (fonts; also used by egui).
 ignore = [
