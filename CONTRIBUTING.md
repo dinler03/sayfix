@@ -96,14 +96,13 @@ Treat every opened file as untrusted. Changes must keep these rules:
 
 ## Tests and checks
 
-Run these before opening a pull request. CI runs the same checks:
+Run these before opening a pull request. CI runs the same checks; the dependency checks run when dependencies change and once a week:
 
 ```bash
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo deny check
-cargo audit --ignore RUSTSEC-2026-0543 --ignore RUSTSEC-2026-0192
 ```
 
 The two ignored advisories report unmaintained crates, not vulnerabilities. `deny.toml` gives the reasons.
@@ -136,7 +135,9 @@ SAYFIX_CONFIG_DIR=$(mktemp -d) SAYFIX_SCREEN=compress SAYFIX_SHOT=shot.png \
 
 The results go to `dist/`, together with the license files.
 
-- **Linux:** the C++ runtime is linked statically. The executable needs at least the glibc version of the build machine, so CI builds on Ubuntu 22.04 (glibc 2.35).
+Pushing a `v*` tag makes CI build both executables and prepare a draft release with checksums. Publishing the draft is a manual step.
+
+- **Linux:** the C++ runtime is linked statically. The executable needs at least the glibc version of the build machine, so CI builds in an Ubuntu 22.04 container (glibc 2.35) and fails if the executable needs a newer version.
 - **Windows from Linux:** install `g++-mingw-w64-x86-64`. The script selects the POSIX thread model and adds the flags and links that Tesseract needs. No extra DLLs are required.
 - **Windows on Windows:** CI builds with MSVC and a static C runtime.
 

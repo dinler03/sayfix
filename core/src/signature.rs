@@ -193,7 +193,7 @@ fn digest_from_oid(oid: &str) -> Option<Digest> {
 }
 
 fn hash(d: Digest, parts: &[&[u8]]) -> Vec<u8> {
-    use sha2_v11::Digest as _;
+    use sha2::Digest as _;
     match d {
         Digest::Sha1 => {
             let mut h = sha1::Sha1::new();
@@ -203,21 +203,21 @@ fn hash(d: Digest, parts: &[&[u8]]) -> Vec<u8> {
             h.finalize().to_vec()
         }
         Digest::Sha256 => {
-            let mut h = sha2_v11::Sha256::new();
+            let mut h = sha2::Sha256::new();
             for p in parts {
                 h.update(p);
             }
             h.finalize().to_vec()
         }
         Digest::Sha384 => {
-            let mut h = sha2_v11::Sha384::new();
+            let mut h = sha2::Sha384::new();
             for p in parts {
                 h.update(p);
             }
             h.finalize().to_vec()
         }
         Digest::Sha512 => {
-            let mut h = sha2_v11::Sha512::new();
+            let mut h = sha2::Sha512::new();
             for p in parts {
                 h.update(p);
             }
@@ -240,9 +240,9 @@ fn verify_with_key(spki_der: &[u8], digest: Digest, message: &[u8], signature: &
             };
             let scheme = match digest {
                 Digest::Sha1 => rsa::Pkcs1v15Sign::new::<sha1::Sha1>(),
-                Digest::Sha256 => rsa::Pkcs1v15Sign::new::<sha2_v11::Sha256>(),
-                Digest::Sha384 => rsa::Pkcs1v15Sign::new::<sha2_v11::Sha384>(),
-                Digest::Sha512 => rsa::Pkcs1v15Sign::new::<sha2_v11::Sha512>(),
+                Digest::Sha256 => rsa::Pkcs1v15Sign::new::<sha2::Sha256>(),
+                Digest::Sha384 => rsa::Pkcs1v15Sign::new::<sha2::Sha384>(),
+                Digest::Sha512 => rsa::Pkcs1v15Sign::new::<sha2::Sha512>(),
             };
             key.verify(scheme, &hashed, signature).is_ok()
         }
@@ -512,9 +512,9 @@ fn verify_prehashed(spki_der: &[u8], digest: Digest, hashed: &[u8], signature: &
     };
     let scheme = match digest {
         Digest::Sha1 => rsa::Pkcs1v15Sign::new::<sha1::Sha1>(),
-        Digest::Sha256 => rsa::Pkcs1v15Sign::new::<sha2_v11::Sha256>(),
-        Digest::Sha384 => rsa::Pkcs1v15Sign::new::<sha2_v11::Sha384>(),
-        Digest::Sha512 => rsa::Pkcs1v15Sign::new::<sha2_v11::Sha512>(),
+        Digest::Sha256 => rsa::Pkcs1v15Sign::new::<sha2::Sha256>(),
+        Digest::Sha384 => rsa::Pkcs1v15Sign::new::<sha2::Sha384>(),
+        Digest::Sha512 => rsa::Pkcs1v15Sign::new::<sha2::Sha512>(),
     };
     key.verify(scheme, hashed, signature).is_ok()
 }

@@ -1,0 +1,49 @@
+version: 2
+
+updates:
+  # Direct dependencies only. Security updates are not affected by the cooldown.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Istanbul
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    ignore:
+      # Tied to cms 0.2. Remove these when a stable cms 0.3 is out.
+      - dependency-name: der
+        versions: [">=0.8"]
+      - dependency-name: x509-cert
+        versions: [">=0.3"]
+    groups:
+      # These crates only build together when their versions match.
+      egui:
+        patterns:
+          - eframe
+          - egui
+          - egui_*
+      # Dependabot treats a 0.x minor bump of a crate as major, so updates that
+      # may break the API still get their own pull request.
+      compatible:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Istanbul
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        update-types:
+          - minor
+          - patch

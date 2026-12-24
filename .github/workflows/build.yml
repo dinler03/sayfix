@@ -2,8 +2,13 @@ name: Build and test
 
 on:
   push:
+    branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
@@ -11,31 +16,47 @@ env:
 
 jobs:
   linux:
-    # Built on 22.04 so the executable runs on glibc 2.35 and newer.
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
+    # Built on 22.04 so the executable runs on glibc 2.35 and newer. The container keeps
+    # that baseline after GitHub retires its own ubuntu-22.04 runner in April 2027.
+    container: ubuntu:22.04
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
+      # Runs before checkout: the bare image has no git, curl or compiler.
       - name: System packages
-        run: sudo apt-get update && sudo apt-get install -y cmake g++ libxkbcommon-dev libwayland-dev libgl1-mesa-dev
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential ca-certificates cmake curl git perl pkg-config \
+            libxkbcommon-dev libwayland-dev libgl1-mesa-dev
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
       - name: Fetch PDFium
         run: ./scripts/fetch-pdfium.sh
       - name: Format
         run: cargo fmt --all --check
       - name: Clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - name: Tests
-        run: cargo test --workspace --no-fail-fast
-      - name: Audit
-        run: |
-          cargo install --locked cargo-audit cargo-deny
-          cargo audit --ignore RUSTSEC-2026-0543 --ignore RUSTSEC-2026-0192
-          cargo deny check
+        run: cargo test --locked --workspace --no-fail-fast
       - name: Release build (single file)
-        run: ./scripts/build-release.sh
-      - uses: actions/upload-artifact@v4
+        run: ./scripts/build-release.sh --locked
+      - name: Check the glibc requirement
+        run: |
+          for file in dist/sayfix-linux-x64 vendor/pdfium/linux-x64/lib/libpdfium.so; do
+            newest=$(objdump -T "$file" | grep -oE 'GLIBC_[0-9.]+' | sort -uV | tail -1)
+            echo "$file: $newest"
+            test -n "$newest"
+            printf '%s\nGLIBC_2.35\n' "$newest" | sort -V -C
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sayfix-linux-x64
           path: dist/
@@ -49,22 +70,54 @@ jobs:
       # Static C runtime: no Visual C++ redistributable needed.
       RUSTFLAGS: -C target-feature=+crt-static
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: stable
           components: clippy
       - name: Fetch PDFium
         run: ./scripts/fetch-pdfium.sh
       - name: Clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - name: Tests
-        run: cargo test --workspace --no-fail-fast
+        run: cargo test --locked --workspace --no-fail-fast
       - name: Release build (single file)
         run: |
-          cargo build --release -p sayfix
+          cargo build --locked --release -p sayfix
           mkdir -p dist && cp target/release/sayfix.exe dist/sayfix-windows-x64.exe
           cp LICENSE THIRD_PARTY_LICENSES.md THIRD_PARTY_NOTICES.txt dist/
-      - uses: actions/upload-artifact@v4
+      - name: Check that no extra DLL is needed
+        run: |
+          for file in dist/sayfix-windows-x64.exe vendor/pdfium/win-x64/bin/pdfium.dll; do
+            if grep -aoiE '(vcruntime|msvcp|concrt)[0-9_]+\.dll' "$file"; then
+              echo "$file needs the Visual C++ runtime"
+              exit 1
+            fi
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sayfix-windows-x64
           path: dist/
+
+  # Prepares a draft; publishing it stays a manual step.
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: artifacts
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir release
+          cp artifacts/sayfix-linux-x64/* artifacts/sayfix-windows-x64/sayfix-windows-x64.exe release/
+          (cd release && sha256sum sayfix-linux-x64 sayfix-windows-x64.exe > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
+            --draft --verify-tag --title "Sayfix ${GITHUB_REF_NAME#v}" --generate-notes

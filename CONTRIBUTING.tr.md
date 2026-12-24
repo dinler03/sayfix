@@ -96,14 +96,13 @@ Açılan her dosyayı güvenilmez kabul et. Değişiklikler şu kuralları korum
 
 ## Testler ve denetimler
 
-Pull request açmadan önce bunları çalıştır. CI da aynı denetimleri yapar:
+Pull request açmadan önce bunları çalıştır. CI da aynı denetimleri yapar; bağımlılık denetimleri, bağımlılıklar değişince ve haftada bir çalışır:
 
 ```bash
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo deny check
-cargo audit --ignore RUSTSEC-2026-0543 --ignore RUSTSEC-2026-0192
 ```
 
 Yok sayılan iki uyarı güvenlik açığı değil, bakımı bırakılmış paketlerdir. Gerekçeleri `deny.toml` dosyasındadır.
@@ -136,7 +135,7 @@ SAYFIX_CONFIG_DIR=$(mktemp -d) SAYFIX_SCREEN=compress SAYFIX_SHOT=shot.png \
 
 Sonuçlar lisans dosyalarıyla birlikte `dist/` klasörüne yazılır.
 
-- **Linux:** C++ çalışma zamanı statik bağlanır. Program, en az derlendiği bilgisayardaki glibc sürümünü ister; bu yüzden CI Ubuntu 22.04 üzerinde derler (glibc 2.35).
+- **Linux:** C++ çalışma zamanı statik bağlanır. Program, en az derlendiği bilgisayardaki glibc sürümünü ister; bu yüzden CI, Ubuntu 22.04 kapsayıcısında derler (glibc 2.35) ve program daha yeni bir sürüm isterse hata verir.
 - **Linux'ta Windows için:** `g++-mingw-w64-x86-64` paketini kur. Betik POSIX iş parçacığı modelini seçer, Tesseract için gereken bayrakları ve bağlantıları ekler. Ek DLL gerekmez.
 - **Windows'ta:** CI, MSVC ve statik C çalışma zamanı ile derler.
 

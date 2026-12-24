@@ -4,9 +4,9 @@
 # Downloads the pinned PDFium binaries (bblanchon/pdfium-binaries, Apache-2.0/BSD-3)
 # that are embedded into the Sayfix executable at build time.
 set -euo pipefail
-TAG="chromium/8193"
-LINUX_SHA="36c4e0662cd8189e43a67632dc39ed895ff80d68d51213058f17cc2d186845d3"
-WIN_SHA="7af887b8d1644395b5b2f536c67e58c8901e6cd5d3ae78b6d1aa94e6cb92017f"
+TAG="chromium/8230"
+LINUX_SHA="c6574db9540041abed514ec5ab51a764a281b9c36bee764b81397ac39ead63a8"
+WIN_SHA="87e9e231c61305fb571cd18e2fa19f9d95a2f3604bd2214a82153da9bfaebdfa"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/vendor/pdfium"
 TMP="$(mktemp -d)"
