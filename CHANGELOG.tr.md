@@ -11,7 +11,7 @@ Sayfix'in her sürümündeki önemli değişiklikler. Biçim [Keep a Changelog](
 ### Değişti
 
 - Bütün bağımlılıklar uyumlu son sürümlerine güncellendi; arayüz (egui 0.38.1) ve PDF motoru (PDFium 8230) dahil.
-- Her sürüm artık Ubuntu 22.04 LTS üzerinde derlenir ve yayımlanmadan önce denetlenir: Linux dosyası en çok glibc 2.35 ister, Windows dosyası Visual C++ çalışma dosyalarına gerek duymaz.
+- Sürüm dosyaları artık yayımlanmadan önce denetlenir: Linux dosyası Ubuntu 22.04 LTS üzerinde derlenir ve en çok glibc 2.35 ister, Windows dosyası Visual C++ çalışma dosyalarına gerek duymaz.
 
 ## [0.1.2] - 2026-12-17
 
@@ -44,6 +44,8 @@ Sayfix'in her sürümündeki önemli değişiklikler. Biçim [Keep a Changelog](
 - Windows sürümü henüz çalıştırılarak denenmedi.
 - Diğer sınırlar [README](README.tr.md#bilinen-sınırlar) dosyasındadır.
 
-[Yayımlanmadı]: https://github.com/dinler03/sayfix/compare/v0.1.1...HEAD
+[Yayımlanmadı]: https://github.com/dinler03/sayfix/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/dinler03/sayfix/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/dinler03/sayfix/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/dinler03/sayfix/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/dinler03/sayfix/releases/tag/v0.1.0
