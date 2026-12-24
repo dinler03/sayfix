@@ -11,7 +11,7 @@ Notable changes in each version of Sayfix. The format follows [Keep a Changelog]
 ### Changed
 
 - All dependencies updated to their latest compatible versions, including the interface (egui 0.38.1) and the PDF engine (PDFium 8230).
-- Every release is now built on Ubuntu 22.04 LTS and checked before publishing: the Linux file needs at most glibc 2.35, and the Windows file needs no Visual C++ runtime.
+- Release files are now checked before publishing: the Linux file is built on Ubuntu 22.04 LTS and needs at most glibc 2.35, and the Windows file needs no Visual C++ runtime.
 
 ## [0.1.2] - 2026-12-17
 
@@ -44,6 +44,8 @@ First version.
 - The Windows version has not been tested by running it yet.
 - Other limits are listed in the [README](README.md#known-limits).
 
-[Unreleased]: https://github.com/dinler03/sayfix/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/dinler03/sayfix/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/dinler03/sayfix/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/dinler03/sayfix/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/dinler03/sayfix/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/dinler03/sayfix/releases/tag/v0.1.0

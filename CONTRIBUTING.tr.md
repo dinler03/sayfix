@@ -136,6 +136,8 @@ SAYFIX_CONFIG_DIR=$(mktemp -d) SAYFIX_SCREEN=compress SAYFIX_SHOT=shot.png \
 
 Sonuçlar lisans dosyalarıyla birlikte `dist/` klasörüne yazılır.
 
+`v*` etiketi gönderildiğinde CI iki programı da derler ve sağlama toplamlarıyla birlikte taslak bir sürüm hazırlar. Taslağı yayımlamak elle yapılan bir adımdır.
+
 - **Linux:** C++ çalışma zamanı statik bağlanır. Program, en az derlendiği bilgisayardaki glibc sürümünü ister; bu yüzden CI, Ubuntu 22.04 kapsayıcısında derler (glibc 2.35) ve program daha yeni bir sürüm isterse hata verir.
 - **Linux'ta Windows için:** `g++-mingw-w64-x86-64` paketini kur. Betik POSIX iş parçacığı modelini seçer, Tesseract için gereken bayrakları ve bağlantıları ekler. Ek DLL gerekmez.
 - **Windows'ta:** CI, MSVC ve statik C çalışma zamanı ile derler.
